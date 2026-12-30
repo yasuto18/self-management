@@ -7,67 +7,56 @@
   <!-- Tailwind CSS CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
   <style>
-    /* 厳格なフラット・角丸なしデザイン */
+    /* =========================================================================
+       デザインシステム: フラット / 完全角丸なし / 高コントラストダークUI
+       ========================================================================= */
     *, *::before, *::after {
       border-radius: 0px !important;
       box-sizing: border-box;
     }
 
     :root {
-      --bg-base: #0C0E13;
-      --bg-surface: #141720;
-      --bg-elevated: #1B1F2B;
-      --border-hairline: #272D3D;
-      --text-primary: #E8ECF4;
-      --text-muted: #8892A6;
+      --bg-base: #0B0E14;
+      --bg-card: #121722;
+      --bg-elevated: #19202E;
+      --bg-inset: #0E121B;
+      --border: #232B3B;
+      --border-strong: #344057;
+      --text-main: #E6EDF3;
+      --text-sub: #8B949E;
       --accent: #5B8DEF;
-
-      --status-green: #22C55E;
-      --status-learning: #60A5FA;
-      --status-caution: #F59E0B;
-      --status-danger: #EF4444;
-      --status-red-spo2: #DC2626;
     }
 
     html, body {
       margin: 0;
       padding: 0;
-      background-color: var(--bg-base);
-      color: var(--text-primary);
-      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
+      background-color: #06080C;
+      color: var(--text-main);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Noto Sans JP", "Yu Gothic", sans-serif;
       -webkit-font-smoothing: antialiased;
       -webkit-tap-highlight-color: transparent;
       overflow-x: hidden;
     }
 
-    .tabular {
-      font-variant-numeric: tabular-nums;
-    }
-
     .font-mono-num {
-      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
       font-variant-numeric: tabular-nums;
     }
 
     /* スクロールバー最小化 */
-    ::-webkit-scrollbar {
-      width: 4px;
-      height: 4px;
-    }
-    ::-webkit-scrollbar-track {
-      background: var(--bg-base);
-    }
-    ::-webkit-scrollbar-thumb {
-      background: var(--border-hairline);
-    }
+    ::-webkit-scrollbar { width: 4px; height: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg-base); }
+    ::-webkit-scrollbar-thumb { background: var(--border); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* カスタム角張りチェックボックス */
+    /* 角張りチェックボックス */
     .sharp-check {
       appearance: none;
       -webkit-appearance: none;
-      width: 18px;
-      height: 18px;
-      border: 1px solid var(--border-hairline);
+      width: 17px;
+      height: 17px;
+      border: 1px solid var(--border-strong);
       background-color: var(--bg-base);
       display: inline-flex;
       align-items: center;
@@ -80,79 +69,108 @@
       border-color: var(--accent);
     }
     .sharp-check.danger-check:checked {
-      background-color: var(--status-danger);
-      border-color: var(--status-danger);
+      background-color: #EF4444;
+      border-color: #EF4444;
     }
     .sharp-check:checked::after {
       content: "";
-      width: 9px;
-      height: 5px;
-      border-left: 2px solid #0C0E13;
-      border-bottom: 2px solid #0C0E13;
+      width: 8px;
+      height: 4.5px;
+      border-left: 2px solid #0B0E14;
+      border-bottom: 2px solid #0B0E14;
       transform: rotate(-45deg) translate(1px, -1px);
     }
 
-    /* iPhone セーフエリア対応 */
+    /* 角張りトグルスイッチ */
+    .sharp-switch {
+      width: 40px;
+      height: 22px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-base);
+      position: relative;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .sharp-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 16px;
+      height: 16px;
+      background: #6E7681;
+      transition: transform 0.14s ease, background-color 0.14s ease;
+    }
+    .sharp-switch.on {
+      border-color: #10B981;
+      background: rgba(16, 185, 129, 0.15);
+    }
+    .sharp-switch.on::after {
+      transform: translateX(18px);
+      background: #10B981;
+    }
+
+    /* セーフエリア対応 */
     .bottom-nav-safe {
       padding-bottom: env(safe-area-inset-bottom, 0px);
     }
 
-    /* ネイティブ日付・時刻入力のダークテーマ調整 */
-    input[type="date"],
-    input[type="time"] {
+    input[type="date"], input[type="time"], input[type="number"], select {
       color-scheme: dark;
     }
   </style>
 </head>
-<body class="min-h-screen flex justify-center bg-[#0C0E13] text-[#E8ECF4]">
+<body class="min-h-screen flex justify-center bg-[#06080C] text-[#E6EDF3]">
 
   <!-- メインコンテナ（モバイルファースト単一カラム、最大680px） -->
-  <div class="w-full max-w-[680px] min-h-screen flex flex-col bg-[#0C0E13] border-x border-[#272D3D] relative pb-20">
+  <div class="w-full max-w-[680px] min-h-screen flex flex-col bg-[#0B0E14] border-x border-[#232B3B] relative pb-20">
 
     <!-- ==================== Sticky Top Header ==================== -->
-    <header class="sticky top-0 z-30 bg-[#0C0E13] border-b border-[#272D3D]">
-      <div class="px-4 py-3 flex items-center justify-between gap-2">
-        <div class="min-w-0">
-          <div class="flex items-center gap-2">
+    <header class="sticky top-0 z-30 bg-[#0B0E14] border-b border-[#232B3B]">
+      <div class="px-3.5 py-2.5 flex items-center justify-between gap-2">
+        <!-- 左: タイトル & 接続バッジ -->
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-1.5">
             <span class="w-2 h-2 bg-[#5B8DEF] flex-shrink-0"></span>
-            <h1 class="text-sm sm:text-base font-bold tracking-[0.08em] text-[#E8ECF4] truncate">2027 AI生活OS</h1>
-          </div>
-          <div class="flex items-center gap-2 mt-1 pl-4 text-[11px] text-[#8892A6] tabular">
-            <span id="syncStatusText" class="truncate">最終同期: —</span>
-            <span id="syncWarningBadge" class="hidden px-1.5 py-0.5 text-[10px] font-bold bg-[#2B1F0A] border border-[#F59E0B] text-[#F59E0B] flex-shrink-0">
-              未同期 / 要確認
+            <h1 class="text-[13px] sm:text-sm font-bold tracking-[0.04em] text-[#E6EDF3] whitespace-nowrap">2027 AI生活OS</h1>
+            <span id="connBadge" class="px-1.5 py-0.5 text-[9px] font-mono-num font-bold border border-[#232B3B] bg-[#121722] text-[#8B949E] flex-shrink-0">
+              DEMO
             </span>
+          </div>
+          <div class="mt-0.5 pl-3.5 text-[10px] font-mono-num text-[#8B949E] truncate">
+            <span id="syncStatusText">最終同期: —</span>
           </div>
         </div>
 
-        <!-- ヘッダー操作ボタン -->
-        <div class="flex items-center gap-1.5 flex-shrink-0">
+        <!-- 右: アクションボタン群 -->
+        <div class="flex items-center gap-1 flex-shrink-0">
+          <!-- 健康タブ用: 手動補正 -->
           <button
-            id="btnExternalMemo"
+            id="btnHeaderManual"
             type="button"
-            class="hidden px-2.5 py-1.5 text-[11px] font-medium border border-[#272D3D] bg-[#141720] text-[#8892A6] hover:text-[#E8ECF4] hover:bg-[#1B1F2B] active:bg-[#272D3D]"
-            title="外部メモアプリを開く"
+            class="px-2 py-1.5 text-[11px] font-bold border border-[#5B8DEF] bg-[#121722] text-[#5B8DEF] hover:bg-[#19202E] whitespace-nowrap"
           >
-            メモ ↗
+            手動補正
+          </button>
+          <!-- ニュースタブ用: テーマ設定 -->
+          <button
+            id="btnHeaderThemes"
+            type="button"
+            class="hidden px-2 py-1.5 text-[11px] font-bold border border-[#5B8DEF] bg-[#121722] text-[#5B8DEF] hover:bg-[#19202E] whitespace-nowrap"
+          >
+            テーマ設定 (<span id="headerThemeCount" class="font-mono-num">2/5</span>)
           </button>
           <button
             id="btnRefresh"
             type="button"
-            class="px-2.5 py-1.5 text-[11px] font-medium border border-[#272D3D] bg-[#141720] text-[#E8ECF4] hover:bg-[#1B1F2B] active:bg-[#272D3D]"
+            class="px-2 py-1.5 text-[11px] font-medium border border-[#232B3B] bg-[#121722] text-[#E6EDF3] hover:bg-[#19202E] whitespace-nowrap"
           >
             更新
           </button>
           <button
-            id="btnOpenManual"
-            type="button"
-            class="px-2.5 py-1.5 text-[11px] font-bold border border-[#5B8DEF] bg-[#141720] text-[#5B8DEF] hover:bg-[#1B1F2B] active:bg-[#272D3D]"
-          >
-            手動補正
-          </button>
-          <button
             id="btnOpenSettings"
             type="button"
-            class="px-2.5 py-1.5 text-[11px] font-medium border border-[#272D3D] bg-[#141720] text-[#8892A6] hover:text-[#E8ECF4] hover:bg-[#1B1F2B] active:bg-[#272D3D]"
+            class="px-2 py-1.5 text-[11px] font-medium border border-[#232B3B] bg-[#121722] text-[#8B949E] hover:text-[#E6EDF3] hover:bg-[#19202E] whitespace-nowrap"
           >
             設定
           </button>
@@ -160,131 +178,113 @@
       </div>
 
       <!-- DEMO MODE バナー（GAS URL未設定時のみ表示） -->
-      <div id="demoBanner" class="hidden px-4 py-2.5 border-t border-[#272D3D] bg-[#141720] space-y-2">
-        <div class="flex items-center justify-between gap-2">
-          <span class="text-[10px] font-mono-num font-bold tracking-[0.12em] text-[#5B8DEF]">
-            DEMO MODE // 未接続プレビュー
-          </span>
-          <button
-            id="btnDemoOpenSettings"
-            type="button"
-            class="px-2 py-0.5 text-[10px] font-bold bg-[#5B8DEF] text-[#0C0E13]"
-          >
-            GAS接続を設定
-          </button>
+      <div id="demoBanner" class="hidden px-3.5 py-2 border-t border-[#232B3B] bg-[#121722] flex flex-wrap items-center justify-between gap-2">
+        <div class="flex items-center gap-1.5 flex-wrap">
+          <span class="text-[10px] font-mono-num font-bold text-[#5B8DEF] mr-1">DEMO:</span>
+          <button data-demo="LEARNING" type="button" class="demo-switch-btn px-1.5 py-0.5 text-[10px] font-mono-num font-bold border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">LEARN</button>
+          <button data-demo="GREEN" type="button" class="demo-switch-btn px-1.5 py-0.5 text-[10px] font-mono-num font-bold border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">GREEN</button>
+          <button data-demo="CAUTION" type="button" class="demo-switch-btn px-1.5 py-0.5 text-[10px] font-mono-num font-bold border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">CAUTION</button>
+          <button data-demo="DANGER" type="button" class="demo-switch-btn px-1.5 py-0.5 text-[10px] font-mono-num font-bold border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">DANGER</button>
+          <button data-demo="RED_SPO2" type="button" class="demo-switch-btn px-1.5 py-0.5 text-[10px] font-mono-num font-bold border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">SPO2</button>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button data-demo="LEARNING" type="button" class="demo-switch-btn px-2 py-1 text-[10px] font-mono-num font-bold border border-[#272D3D] bg-[#0C0E13] text-[#8892A6]">LEARNING</button>
-          <button data-demo="GREEN" type="button" class="demo-switch-btn px-2 py-1 text-[10px] font-mono-num font-bold border border-[#272D3D] bg-[#0C0E13] text-[#8892A6]">GREEN</button>
-          <button data-demo="CAUTION" type="button" class="demo-switch-btn px-2 py-1 text-[10px] font-mono-num font-bold border border-[#272D3D] bg-[#0C0E13] text-[#8892A6]">CAUTION</button>
-          <button data-demo="DANGER" type="button" class="demo-switch-btn px-2 py-1 text-[10px] font-mono-num font-bold border border-[#272D3D] bg-[#0C0E13] text-[#8892A6]">DANGER</button>
-          <button data-demo="RED_SPO2" type="button" class="demo-switch-btn px-2 py-1 text-[10px] font-mono-num font-bold border border-[#272D3D] bg-[#0C0E13] text-[#8892A6]">RED_SPO2</button>
-        </div>
+        <button id="btnDemoSettings" type="button" class="px-2 py-0.5 text-[10px] font-bold bg-[#5B8DEF] text-[#0B0E14]">
+          GAS接続
+        </button>
       </div>
     </header>
 
     <!-- ==================== メインコンテンツ ==================== -->
-    <main class="flex-1 p-4 space-y-4">
+    <main class="flex-1 p-3.5 space-y-3.5">
 
       <!-- ==================== Tab 1: 健康 (M1) ==================== -->
-      <section id="tab-m1" class="tab-panel space-y-4">
+      <section id="tab-m1" class="tab-panel space-y-3.5">
 
-        <!-- 1. Status Banner Card -->
-        <article id="statusCard" class="bg-[#141720] border border-[#272D3D] border-l-4 border-l-[#22C55E] p-4 space-y-3">
+        <!-- 1. Status Card -->
+        <article id="statusCard" class="bg-[#121722] border border-[#232B3B] border-l-4 border-l-[#10B981] p-3.5 space-y-2.5">
           <div class="flex items-start justify-between gap-2">
-            <div>
-              <div class="text-[10px] font-mono-num tracking-[0.12em] text-[#8892A6]">
-                HEALTH STATUS // <span id="statusTargetDate">—</span>
+            <div class="min-w-0">
+              <div class="text-[10px] font-mono-num tracking-[0.08em] text-[#8B949E]">
+                HEALTH STATUS // <span id="statusTodayDate">—</span>
               </div>
-              <div id="statusLevelLabel" class="text-lg font-bold tracking-wider mt-1 text-[#22C55E]">
-                GREEN
+              <div id="statusLevelLabel" class="text-[15px] sm:text-base font-bold tracking-wide mt-1 leading-snug text-[#10B981]">
+                GREEN // 正常
               </div>
             </div>
-            <span id="linePolicyBadge" class="px-2 py-1 text-[10px] font-mono-num border border-[#272D3D] bg-[#0C0E13] text-[#8892A6] flex-shrink-0">
+            <span id="linePolicyBadge" class="px-2 py-1 text-[10px] font-mono-num border border-[#232B3B] bg-[#0B0E14] text-[#8B949E] flex-shrink-0 whitespace-nowrap">
               LINE: サイレント
             </span>
           </div>
 
-          <p id="statusReasonText" class="text-xs sm:text-sm text-[#E8ECF4] leading-relaxed">
-            —
-          </p>
+          <p id="statusReasonText" class="text-xs text-[#E6EDF3] leading-relaxed">—</p>
 
-          <!-- 本日のウェアラブル未同期フォールバック注記 -->
-          <div id="wearableFallbackNote" class="hidden px-3 py-2 bg-[#1B1F2B] border border-[#272D3D] text-[11px] text-[#8892A6] leading-snug">
-            本日のウェアラブル指標は未同期です。下の生体メトリクスは直近同期日（<span id="fallbackDateLabel" class="font-mono-num text-[#E8ECF4]"></span>）の値を参考表示しています（勤怠・ステータスは本日分）。
+          <!-- 前日生体 × 当日勤怠 基準表示バー -->
+          <div class="px-2.5 py-1.5 bg-[#0E121B] border border-[#232B3B] flex flex-wrap items-center justify-between gap-1.5 text-[10px] font-mono-num text-[#8B949E]">
+            <span id="bioBasisText">生体: 前日確定 (—) / 勤怠・体調: 本日 (—)</span>
+            <span id="bioSyncStateBadge" class="font-bold text-[#10B981]">同期正常</span>
           </div>
 
-          <div class="pt-2 border-t border-[#272D3D] flex items-center justify-between text-[10px] font-mono-num text-[#8892A6]">
+          <div class="pt-2 border-t border-[#232B3B] flex items-center justify-between text-[10px] font-mono-num text-[#8B949E]">
             <span>日次判定: 21:00</span>
             <span>即時通知: DANGER / RED_SPO2</span>
           </div>
         </article>
 
         <!-- 条件付き: DANGER 24時間介入プロトコル -->
-        <article id="dangerProtocolCard" class="hidden bg-[#141720] border-2 border-[#EF4444] p-4 space-y-3">
-          <div class="flex items-center justify-between border-b border-[#272D3D] pb-2.5">
+        <article id="dangerProtocolCard" class="hidden bg-[#121722] border-2 border-[#EF4444] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between border-b border-[#232B3B] pb-2">
             <div>
-              <div class="text-[10px] font-mono-num tracking-[0.12em] text-[#EF4444] font-bold">ACTION REQUIRED // 24H WINDOW</div>
-              <h2 class="text-sm font-bold text-[#E8ECF4] mt-0.5">24時間介入プロトコル（今夜〜明日）</h2>
+              <div class="text-[10px] font-mono-num font-bold tracking-[0.1em] text-[#EF4444]">ACTION REQUIRED // 24H WINDOW</div>
+              <h2 class="text-xs sm:text-sm font-bold text-[#E6EDF3] mt-0.5">24時間介入プロトコル（今夜〜明日）</h2>
             </div>
             <span id="protocolCount" class="text-xs font-mono-num font-bold text-[#EF4444]">0 / 5</span>
           </div>
-          <div id="protocolList" class="space-y-2">
-            <!-- JS描画 -->
-          </div>
+          <div id="protocolList" class="space-y-1.5"></div>
         </article>
 
         <!-- 条件付き: RED_SPO2 臨床安全網アラート -->
-        <article id="redSpo2Card" class="hidden bg-[#1F0B0D] border-2 border-[#DC2626] p-4 space-y-3">
+        <article id="redSpo2Card" class="hidden bg-[#1D0B0E] border-2 border-[#DC2626] p-3.5 space-y-2.5">
           <div class="border-b border-[#DC2626]/40 pb-2">
-            <div class="text-[10px] font-mono-num font-bold tracking-[0.14em] text-[#FCA5A5]">CLINICAL SAFETY NET // RED_SPO2</div>
-            <h2 class="text-sm font-bold text-[#FEE2E2] mt-0.5">SpO2低下アラート（受診安全網）</h2>
+            <div class="text-[10px] font-mono-num font-bold tracking-[0.1em] text-[#FCA5A5]">CLINICAL SAFETY NET // RED_SPO2</div>
+            <h2 class="text-xs sm:text-sm font-bold text-[#FEE2E2] mt-0.5">SpO2低下アラート（受診安全網）</h2>
           </div>
-          <p class="text-xs text-[#FEE2E2] leading-relaxed">
-            ウェアラブルの血中酸素（SpO2）は末梢の冷えや装着の緩みで誤差が出ます。以下の手順で速やかに確認してください。
-          </p>
-          <ol class="space-y-1.5 text-xs text-[#FEE2E2] bg-[#0C0E13]/70 border border-[#DC2626]/50 p-3 list-decimal list-inside">
-            <li>手を温め、安静座位でバンドを密着させて再測定する（可能なら医療用パルスオキシメーターで確認）。</li>
-            <li class="font-bold text-[#FCA5A5]">再測定でも 93%以下が続く場合、または息苦しさ・胸痛・持続的高熱がある場合は速やかに医療機関を受診してください。</li>
+          <ol class="space-y-1.5 text-xs text-[#FEE2E2] bg-[#0B0E14]/70 border border-[#DC2626]/50 p-3 list-decimal list-inside leading-relaxed">
+            <li>手を温め、安静座位でバンドを密着させて再測定（可能ならパルスオキシメーターで確認）。</li>
+            <li class="font-bold text-[#FCA5A5]">再測定でも93%以下が続く、または息苦しさ・胸痛・持続的高熱がある場合は速やかに受診してください。</li>
           </ol>
         </article>
 
-        <!-- 2. Missing Today Bar -->
-        <div id="missingTodayBar" class="hidden bg-[#1B1F2B] border border-[#F59E0B] px-3.5 py-2.5 flex items-center justify-between gap-3">
+        <!-- 2. Missing Items Bar（missingItemsが1件以上あるときのみ表示） -->
+        <div id="missingBar" class="hidden bg-[#19202E] border border-[#F59E0B] px-3 py-2.5 flex items-center justify-between gap-2.5">
           <div class="min-w-0 text-xs">
-            <span class="font-bold text-[#F59E0B]">本日未入力: </span>
-            <span id="missingTodayText" class="text-[#E8ECF4]"></span>
+            <span class="font-bold text-[#F59E0B]">未入力: </span>
+            <span id="missingText" class="text-[#E6EDF3]"></span>
           </div>
-          <button
-            id="btnMissingManual"
-            type="button"
-            class="px-2.5 py-1 text-[11px] font-bold bg-[#F59E0B] text-[#0C0E13] flex-shrink-0"
-          >
+          <button id="btnMissingManual" type="button" class="px-2.5 py-1 text-[11px] font-bold bg-[#F59E0B] text-[#0B0E14] flex-shrink-0">
             手動補正
           </button>
         </div>
 
-        <!-- 3. 6-Metric Grid (2 columns x 3 rows) -->
+        <!-- 3. 6-Metric Grid -->
         <section class="space-y-2">
           <div class="flex items-center justify-between">
-            <h2 class="text-[11px] font-bold tracking-[0.12em] text-[#8892A6]">主要メトリクス</h2>
-            <span id="metricsDateCaption" class="text-[10px] font-mono-num text-[#8892A6]">—</span>
+            <h2 class="text-[11px] font-bold tracking-[0.1em] text-[#8B949E]">主要メトリクス</h2>
+            <span id="metricsCaption" class="text-[10px] font-mono-num text-[#8B949E]">—</span>
           </div>
-          <div id="metricsGrid" class="grid grid-cols-2 gap-px bg-[#272D3D] border border-[#272D3D]">
+          <div id="metricsGrid" class="grid grid-cols-2 gap-px bg-[#232B3B] border border-[#232B3B]">
             <!-- JS描画 -->
           </div>
         </section>
 
         <!-- 4. 7-Day History Table -->
-        <section class="bg-[#141720] border border-[#272D3D]">
-          <div class="px-4 py-2.5 border-b border-[#272D3D] flex items-center justify-between">
-            <h2 class="text-xs font-bold tracking-[0.08em] text-[#E8ECF4]">直近7日間の推移</h2>
-            <span class="text-[10px] font-mono-num text-[#8892A6]">NEWEST FIRST</span>
+        <section class="bg-[#121722] border border-[#232B3B]">
+          <div class="px-3.5 py-2 border-b border-[#232B3B] flex items-center justify-between">
+            <h2 class="text-xs font-bold tracking-[0.06em] text-[#E6EDF3]">直近7日間の推移</h2>
+            <span class="text-[10px] font-mono-num text-[#8B949E]">NEWEST FIRST</span>
           </div>
           <div class="overflow-x-auto">
             <table class="w-full text-left border-collapse">
               <thead>
-                <tr class="border-b border-[#272D3D] bg-[#0C0E13] text-[10px] text-[#8892A6] font-medium">
+                <tr class="border-b border-[#232B3B] bg-[#0B0E14] text-[10px] text-[#8B949E] font-medium">
                   <th class="py-2 px-2.5">日付</th>
                   <th class="py-2 px-1.5">判定</th>
                   <th class="py-2 px-1.5 text-right">睡眠</th>
@@ -294,191 +294,188 @@
                   <th class="py-2 px-2.5 text-center">違和感</th>
                 </tr>
               </thead>
-              <tbody id="historyTableBody" class="divide-y divide-[#272D3D] text-[11px] font-mono-num">
-                <!-- JS描画 -->
-              </tbody>
+              <tbody id="historyTableBody" class="divide-y divide-[#232B3B] text-[11px] font-mono-num"></tbody>
             </table>
           </div>
         </section>
 
         <!-- 5. Weekly Summary Card -->
-        <article class="bg-[#141720] border border-[#272D3D] p-4 space-y-3">
-          <div class="flex items-start justify-between gap-2 border-b border-[#272D3D] pb-2.5">
+        <article class="bg-[#121722] border border-[#232B3B] p-3.5 space-y-2.5">
+          <div class="flex items-start justify-between gap-2 border-b border-[#232B3B] pb-2">
             <div>
-              <div class="text-[10px] font-mono-num tracking-[0.12em] text-[#5B8DEF]">WEEKLY SUMMARY // 日曜21:00</div>
-              <h2 class="text-sm font-bold text-[#E8ECF4] mt-0.5">週次ヘルスサマリ</h2>
+              <div class="text-[10px] font-mono-num tracking-[0.1em] text-[#5B8DEF]">WEEKLY SUMMARY // 日曜21:00</div>
+              <h2 class="text-xs sm:text-sm font-bold text-[#E6EDF3] mt-0.5">週次ヘルスサマリ</h2>
             </div>
-            <span id="weeklyTrendBadge" class="px-2 py-0.5 text-[10px] font-bold border border-[#5B8DEF] bg-[#0C0E13] text-[#5B8DEF] flex-shrink-0">
-              —
-            </span>
+            <span id="weeklyTrendBadge" class="px-2 py-0.5 text-[10px] font-bold border border-[#5B8DEF] bg-[#0B0E14] text-[#5B8DEF] flex-shrink-0">—</span>
           </div>
-          <div class="flex items-center justify-between text-[10px] font-mono-num text-[#8892A6]">
-            <span>対象期間: <span id="weeklyPeriod">—</span></span>
+          <div class="flex items-center justify-between text-[10px] font-mono-num text-[#8B949E]">
+            <span>期間: <span id="weeklyPeriod">—</span></span>
             <span>生成: <span id="weeklyGeneratedAt">—</span></span>
           </div>
-          <p id="weeklySummaryText" class="text-xs text-[#E8ECF4] leading-relaxed whitespace-pre-line">
+          <p id="weeklySummaryText" class="text-xs text-[#E6EDF3] leading-relaxed whitespace-pre-line">
             週次サマリはまだ生成されていません。
           </p>
-          <div id="weeklyActionBox" class="hidden bg-[#0C0E13] border-l-2 border-l-[#5B8DEF] p-3 space-y-1">
+          <div id="weeklyActionBox" class="hidden bg-[#0E121B] border-l-2 border-l-[#5B8DEF] p-2.5 space-y-1">
             <div class="text-[10px] font-bold tracking-wider text-[#5B8DEF]">来週の調整アクション</div>
-            <p id="weeklyActionText" class="text-xs text-[#8892A6] leading-relaxed whitespace-pre-line"></p>
+            <p id="weeklyActionText" class="text-xs text-[#8B949E] leading-relaxed whitespace-pre-line"></p>
           </div>
         </article>
 
       </section>
 
-      <!-- ==================== Tab 2: ニュース (M2 Placeholder) ==================== -->
-      <section id="tab-m2" class="tab-panel hidden space-y-4">
-        <article class="bg-[#141720] border border-[#272D3D] border-l-4 border-l-[#5B8DEF] p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono-num tracking-[0.12em] text-[#5B8DEF]">MODULE M2 // RESERVED</span>
-            <span class="px-2 py-0.5 text-[10px] border border-[#272D3D] bg-[#0C0E13] text-[#8892A6]">次フェーズ実装予定</span>
+      <!-- ==================== Tab 2: ニュース (M2) ==================== -->
+      <section id="tab-m2" class="tab-panel hidden space-y-3">
+
+        <!-- 上部ステータスバー -->
+        <div class="bg-[#121722] border border-[#232B3B] px-3 py-2 flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-1.5 text-[10px] font-mono-num text-[#8B949E]">
+            <span class="w-1.5 h-1.5 bg-[#10B981] flex-shrink-0"></span>
+            <span id="newsSyncText">自動収集: 06:30</span>
+            <span>/ 通知: サイレント</span>
           </div>
-          <h2 class="text-base font-bold text-[#E8ECF4]">日次ニュース蒸留 ＆ 課題アラート</h2>
-          <p class="text-xs text-[#8892A6] leading-relaxed">
-            このタブは M2（日次ニュース蒸留・ツール見直し検知）専用エリアとして確保されています。朝のインプット用ダイジェストと、現在の課題に直結するアップデート検知のみを表示する予定です。
-          </p>
-        </article>
+          <div class="flex items-center gap-1.5">
+            <button id="btnRunNewsNow" type="button" class="px-2 py-1 text-[10px] font-bold border border-[#232B3B] bg-[#0B0E14] text-[#5B8DEF] hover:bg-[#19202E]">
+              今すぐ収集
+            </button>
+            <div class="inline-flex border border-[#232B3B] bg-[#0B0E14]">
+              <button type="button" data-density="standard" class="density-btn px-2 py-1 text-[10px] font-bold bg-[#5B8DEF] text-[#0B0E14]">標準</button>
+              <button type="button" data-density="compact" class="density-btn px-2 py-1 text-[10px] font-bold text-[#8B949E] border-l border-[#232B3B]">コンパクト</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- フィルタ行1: 日付切替 ＋ 未読のみ -->
+        <div class="flex items-center justify-between gap-2">
+          <div class="inline-flex border border-[#232B3B] bg-[#121722]">
+            <button type="button" data-date="today" class="date-filter-btn px-2.5 py-1.5 text-[11px] font-bold bg-[#5B8DEF] text-[#0B0E14]">今日</button>
+            <button type="button" data-date="yesterday" class="date-filter-btn px-2.5 py-1.5 text-[11px] font-medium text-[#8B949E] border-l border-[#232B3B]">昨日</button>
+            <button type="button" data-date="week" class="date-filter-btn px-2.5 py-1.5 text-[11px] font-medium text-[#8B949E] border-l border-[#232B3B]">直近7日</button>
+          </div>
+          <label class="inline-flex items-center gap-1.5 cursor-pointer select-none text-[11px] text-[#E6EDF3]">
+            <input id="chkUnreadOnly" type="checkbox" class="sharp-check" />
+            <span>未読のみ</span>
+          </label>
+        </div>
+
+        <!-- フィルタ行2: カテゴリタブ（横スクロール・order順） -->
+        <div id="newsThemeTabs" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-0.5">
+          <!-- JS描画 -->
+        </div>
+
+        <!-- 件数表示 -->
+        <div class="flex items-center justify-between text-[10px] font-mono-num text-[#8B949E]">
+          <span id="newsCountLabel">表示中: 0件</span>
+          <span id="newsOrderCaption">並び順: テーマ優先順</span>
+        </div>
+
+        <!-- ニュースカード一覧 -->
+        <div id="newsList" class="space-y-2.5">
+          <!-- JS描画 -->
+        </div>
+
       </section>
 
       <!-- ==================== Tab 3: ブリーフィング (M3) ==================== -->
-      <section id="tab-m3" class="tab-panel hidden space-y-4">
-        <article class="bg-[#141720] border border-[#272D3D] border-l-4 border-l-[#5B8DEF] p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <span class="text-[10px] font-mono-num tracking-[0.12em] text-[#5B8DEF]">MODULE M3 // VOICE BRIEFING</span>
-            <span class="px-2 py-0.5 text-[10px] font-mono-num border border-[#272D3D] bg-[#0C0E13] text-[#8892A6]">TEMPLATE ENGINE</span>
-          </div>
-          <h2 class="text-base font-bold text-[#E8ECF4]">1日の音声ブリーフィング</h2>
+      <section id="tab-m3" class="tab-panel hidden space-y-3.5">
 
-          <!-- 2ステップ運用ガイド -->
-          <div class="bg-[#0C0E13] border border-[#272D3D] p-3 space-y-1.5 text-xs text-[#8892A6]">
-            <div class="text-[10px] font-bold tracking-wider text-[#E8ECF4]">運用フロー（ハイブリッド方式）</div>
-            <p class="leading-relaxed">
-              <span class="text-[#5B8DEF] font-mono-num font-bold">01</span> Gemini Liveで1日を音声で振り返る<br />
-              <span class="text-[#5B8DEF] font-mono-num font-bold">02</span> 同じスレッドのテキスト画面でスキル経由でスプレッドシートへ記録する
-            </p>
+        <article class="bg-[#121722] border border-[#232B3B] border-l-4 border-l-[#5B8DEF] p-3.5 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <span class="text-[10px] font-mono-num tracking-[0.1em] text-[#5B8DEF]">MODULE M3 // VOICE BRIEFING</span>
+            <span class="px-2 py-0.5 text-[10px] font-mono-num border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">APIコスト 0円</span>
           </div>
+          <h2 class="text-sm font-bold text-[#E6EDF3]">1日の音声ブリーフィング</h2>
+          <p class="text-xs text-[#8B949E] leading-relaxed">
+            M1の健康ステータス・未入力項目と、M2の本日トップニュース3件を組み合わせた振り返りプロンプトです。Gemini Live起動前に1タップでコピーして使えます。
+          </p>
         </article>
 
-        <!-- 本日の未入力検知 -->
-        <article class="bg-[#141720] border border-[#272D3D] p-4 space-y-3">
-          <div class="flex items-center justify-between border-b border-[#272D3D] pb-2">
-            <h3 class="text-xs font-bold tracking-[0.08em] text-[#E8ECF4]">GAS検知：本日の未入力項目</h3>
-            <span id="m3MissingCount" class="text-[10px] font-mono-num text-[#8892A6]">—</span>
+        <!-- 未入力サマリ -->
+        <article class="bg-[#121722] border border-[#232B3B] p-3.5 space-y-2">
+          <div class="flex items-center justify-between border-b border-[#232B3B] pb-2">
+            <h3 class="text-xs font-bold text-[#E6EDF3]">本日の未入力項目</h3>
+            <span id="m3MissingCount" class="text-[10px] font-mono-num text-[#8B949E]">—</span>
           </div>
-          <div id="m3MissingList" class="space-y-1.5 text-xs">
-            <!-- JS描画 -->
-          </div>
+          <div id="m3MissingList" class="space-y-1.5 text-xs"></div>
         </article>
 
-        <!-- 動的生成プロンプト＆1タップコピー -->
-        <article class="bg-[#141720] border border-[#272D3D] p-4 space-y-3">
+        <!-- 動的生成プロンプト -->
+        <article class="bg-[#121722] border border-[#232B3B] p-3.5 space-y-2.5">
           <div class="flex items-center justify-between">
-            <h3 class="text-xs font-bold tracking-[0.08em] text-[#E8ECF4]">本日専用ブリーフィング・プロンプト</h3>
-            <span class="text-[10px] font-mono-num text-[#8892A6]">APIコスト 0円</span>
+            <h3 class="text-xs font-bold text-[#E6EDF3]">今日の振り返り・深掘りプロンプト</h3>
+            <span class="text-[10px] font-mono-num text-[#8B949E]">M1 + M2 自動結合</span>
           </div>
-          <button
-            id="btnCopyBriefing"
-            type="button"
-            class="w-full py-3 bg-[#5B8DEF] text-[#0C0E13] text-xs font-bold tracking-[0.1em] hover:opacity-90 active:opacity-80"
-          >
+          <button id="btnCopyBriefing" type="button" class="w-full py-2.5 bg-[#5B8DEF] text-[#0B0E14] text-xs font-bold tracking-[0.08em] hover:opacity-90">
             プロンプトをコピー
           </button>
-          <pre id="briefingPromptBox" class="p-3 bg-[#0C0E13] border border-[#272D3D] text-[11px] text-[#8892A6] whitespace-pre-wrap leading-relaxed font-mono-num"></pre>
+          <pre id="briefingPromptBox" class="p-3 bg-[#0E121B] border border-[#232B3B] text-[11px] text-[#8B949E] whitespace-pre-wrap leading-relaxed font-mono-num"></pre>
         </article>
+
       </section>
 
     </main>
 
-    <!-- ==================== Bottom Fixed Tab Bar (3 Tabs) ==================== -->
-    <nav class="bottom-nav-safe fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[680px] bg-[#0C0E13] border-t border-x border-[#272D3D] z-30">
+    <!-- ==================== Bottom Fixed Tab Bar ==================== -->
+    <nav class="bottom-nav-safe fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[680px] bg-[#0B0E14] border-t border-x border-[#232B3B] z-30">
       <div class="grid grid-cols-3 h-14">
-        <button data-tab="m1" type="button" class="nav-btn flex flex-col items-center justify-center border-t-2 border-t-[#5B8DEF] bg-[#141720] text-[#E8ECF4]">
-          <span class="text-xs font-bold tracking-wider">健康 (M1)</span>
+        <button data-tab="m1" type="button" class="nav-btn flex items-center justify-center border-t-2 border-t-[#5B8DEF] bg-[#121722] text-[#E6EDF3] text-xs font-bold">
+          健康 (M1)
         </button>
-        <button data-tab="m2" type="button" class="nav-btn flex flex-col items-center justify-center border-t-2 border-t-transparent text-[#8892A6] hover:text-[#E8ECF4]">
-          <span class="text-xs font-medium tracking-wider">ニュース (M2)</span>
+        <button data-tab="m2" type="button" class="nav-btn flex items-center justify-center border-t-2 border-t-transparent text-[#8B949E] text-xs font-medium hover:text-[#E6EDF3]">
+          ニュース (M2)
         </button>
-        <button data-tab="m3" type="button" class="nav-btn flex flex-col items-center justify-center border-t-2 border-t-transparent text-[#8892A6] hover:text-[#E8ECF4]">
-          <span class="text-xs font-medium tracking-wider">ブリーフィング (M3)</span>
+        <button data-tab="m3" type="button" class="nav-btn flex items-center justify-center border-t-2 border-t-transparent text-[#8B949E] text-xs font-medium hover:text-[#E6EDF3]">
+          ブリーフィング (M3)
         </button>
       </div>
     </nav>
 
   </div>
 
-  <!-- ==================== 手動補正モーダル (Manual Correction) ==================== -->
-  <div id="manualModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-    <div class="w-full max-w-[500px] max-h-[90vh] overflow-y-auto bg-[#141720] border border-[#272D3D] p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-[#272D3D] pb-3">
+  <!-- ==================== 手動補正モーダル (M1) ==================== -->
+  <div id="manualModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3.5">
+    <div class="w-full max-w-[480px] max-h-[90vh] overflow-y-auto bg-[#121722] border border-[#344057] p-4 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-[#232B3B] pb-2.5">
         <div>
-          <div class="text-[10px] font-mono-num tracking-[0.12em] text-[#5B8DEF]">MANUAL CORRECTION // ManualLog</div>
-          <h3 class="text-sm font-bold text-[#E8ECF4] mt-0.5">勤怠・体調の手動補正</h3>
+          <div class="text-[10px] font-mono-num text-[#5B8DEF]">MANUAL CORRECTION // ManualLog</div>
+          <h3 class="text-sm font-bold text-[#E6EDF3] mt-0.5">勤怠・体調の手動補正</h3>
         </div>
-        <button id="btnCloseManual" type="button" class="px-2.5 py-1 text-xs border border-[#272D3D] bg-[#0C0E13] text-[#8892A6] hover:text-[#E8ECF4]">
-          閉じる
-        </button>
+        <button id="btnCloseManual" type="button" class="px-2.5 py-1 text-xs border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">閉じる</button>
       </div>
 
-      <form id="manualForm" class="space-y-3.5">
+      <form id="manualForm" class="space-y-3">
         <div>
-          <label for="manualDate" class="block text-[11px] text-[#8892A6] mb-1">対象日</label>
-          <input
-            id="manualDate"
-            type="date"
-            required
-            class="w-full px-3 py-2 text-xs font-mono-num bg-[#0C0E13] border border-[#272D3D] text-[#E8ECF4] focus:outline-none focus:border-[#5B8DEF]"
-          />
+          <label for="manualDate" class="block text-[11px] text-[#8B949E] mb-1">対象日</label>
+          <input id="manualDate" type="date" required class="w-full px-3 py-2 text-xs font-mono-num bg-[#0B0E14] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
         </div>
-
-        <div class="grid grid-cols-2 gap-3">
+        <div class="grid grid-cols-2 gap-2.5">
           <div>
-            <label for="manualClockIn" class="block text-[11px] text-[#8892A6] mb-1">出勤時刻（任意・上書き）</label>
-            <input
-              id="manualClockIn"
-              type="time"
-              class="w-full px-3 py-2 text-xs font-mono-num bg-[#0C0E13] border border-[#272D3D] text-[#E8ECF4] focus:outline-none focus:border-[#5B8DEF]"
-            />
+            <label for="manualClockIn" class="block text-[11px] text-[#8B949E] mb-1">出勤時刻（上書き）</label>
+            <input id="manualClockIn" type="time" class="w-full px-3 py-2 text-xs font-mono-num bg-[#0B0E14] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
           </div>
           <div>
-            <label for="manualClockOut" class="block text-[11px] text-[#8892A6] mb-1">退勤時刻（任意・上書き）</label>
-            <input
-              id="manualClockOut"
-              type="time"
-              class="w-full px-3 py-2 text-xs font-mono-num bg-[#0C0E13] border border-[#272D3D] text-[#E8ECF4] focus:outline-none focus:border-[#5B8DEF]"
-            />
+            <label for="manualClockOut" class="block text-[11px] text-[#8B949E] mb-1">退勤時刻（上書き）</label>
+            <input id="manualClockOut" type="time" class="w-full px-3 py-2 text-xs font-mono-num bg-[#0B0E14] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
           </div>
         </div>
-        <p class="text-[10px] text-[#8892A6]">※時刻が空欄の項目は既存の打刻を維持します。入力した項目のみ上書きします。</p>
+        <p class="text-[10px] text-[#8B949E]">※空欄の時刻項目は既存値を維持します。</p>
 
-        <div class="border-t border-[#272D3D] pt-3 space-y-3">
+        <div class="border-t border-[#232B3B] pt-3 space-y-2.5">
           <label class="flex items-center gap-2.5 cursor-pointer select-none">
             <input id="manualSymptomFlag" type="checkbox" class="sharp-check" />
-            <span class="text-xs text-[#E8ECF4]">体調違和感フラグを ON にする</span>
+            <span class="text-xs text-[#E6EDF3]">体調違和感フラグを ON にする</span>
           </label>
-
           <div>
-            <label for="manualSymptomMemo" class="block text-[11px] text-[#8892A6] mb-1">症状メモ（任意）</label>
-            <input
-              id="manualSymptomMemo"
-              type="text"
-              placeholder="例: 喉のイガイガ・強い倦怠感"
-              class="w-full px-3 py-2 text-xs bg-[#0C0E13] border border-[#272D3D] text-[#E8ECF4] focus:outline-none focus:border-[#5B8DEF]"
-            />
+            <label for="manualSymptomMemo" class="block text-[11px] text-[#8B949E] mb-1">症状メモ（任意）</label>
+            <input id="manualSymptomMemo" type="text" placeholder="例: 喉のイガイガ・強い倦怠感" class="w-full px-3 py-2 text-xs bg-[#0B0E14] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
           </div>
-
           <label class="flex items-center gap-2.5 cursor-pointer select-none">
             <input id="manualSickExclude" type="checkbox" class="sharp-check" />
-            <span class="text-xs text-[#E8ECF4]">ベースライン除外フラグ（発症中・旅行中）</span>
+            <span class="text-xs text-[#E6EDF3]">ベースライン除外フラグ（発症中・旅行中）</span>
           </label>
         </div>
 
-        <div class="pt-3 border-t border-[#272D3D] flex items-center gap-2">
-          <button
-            id="btnSubmitManual"
-            type="submit"
-            class="w-full py-2.5 text-xs font-bold tracking-wider bg-[#5B8DEF] text-[#0C0E13] hover:opacity-90 disabled:opacity-50"
-          >
+        <div class="pt-2.5 border-t border-[#232B3B]">
+          <button id="btnSubmitManual" type="submit" class="w-full py-2.5 text-xs font-bold bg-[#5B8DEF] text-[#0B0E14] disabled:opacity-50">
             スプレッドシートへ保存
           </button>
         </div>
@@ -486,111 +483,158 @@
     </div>
   </div>
 
-  <!-- ==================== 設定モーダル (Settings) ==================== -->
-  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-    <div class="w-full max-w-[500px] bg-[#141720] border border-[#272D3D] p-5 space-y-4">
-      <div class="flex items-center justify-between border-b border-[#272D3D] pb-3">
+  <!-- ==================== テーマ設定モーダル (M2・最大5枠) ==================== -->
+  <div id="themeModal" class="hidden fixed inset-0 z-50 bg-black/85 flex items-end sm:items-center justify-center sm:p-4">
+    <div class="w-full max-w-[560px] h-[92vh] sm:max-h-[85vh] bg-[#0B0E14] border border-[#344057] flex flex-col">
+      <!-- ヘッダー -->
+      <div class="px-4 py-3 bg-[#121722] border-b border-[#232B3B] flex items-center justify-between gap-2 flex-shrink-0">
         <div>
-          <div class="text-[10px] font-mono-num tracking-[0.12em] text-[#5B8DEF]">SETTINGS // LOCAL STORAGE ONLY</div>
-          <h3 class="text-sm font-bold text-[#E8ECF4] mt-0.5">GAS接続・外部リンク設定</h3>
+          <h3 id="themeModalTitle" class="text-sm font-bold text-[#E6EDF3]">ニューステーマ設定 (最大5枠)</h3>
+          <div class="text-[10px] font-mono-num text-[#8B949E] mt-0.5">NewsThemes // ↑↓で表示順・優先度を変更可能</div>
         </div>
-        <button id="btnCloseSettings" type="button" class="px-2.5 py-1 text-xs border border-[#272D3D] bg-[#0C0E13] text-[#8892A6] hover:text-[#E8ECF4]">
-          閉じる
-        </button>
+        <button id="btnCloseThemeModal" type="button" class="px-2.5 py-1 text-xs border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">閉じる</button>
       </div>
 
-      <p class="text-[11px] text-[#8892A6] leading-relaxed">
-        認証情報はこの端末の <code class="font-mono-num text-[#E8ECF4]">localStorage</code> にのみ保存され、ソースコードには一切含まれません。
-      </p>
+      <!-- 一覧ビュー -->
+      <div id="themeListView" class="flex-1 overflow-y-auto p-3.5 space-y-2.5">
+        <!-- JS描画 -->
+      </div>
 
-      <div class="space-y-3">
+      <!-- 編集ビュー -->
+      <div id="themeEditView" class="hidden flex-1 overflow-y-auto p-3.5 space-y-3">
         <div>
-          <label for="inputGasUrl" class="block text-[11px] text-[#8892A6] mb-1">GAS Web App URL</label>
-          <input
-            id="inputGasUrl"
-            type="url"
-            placeholder="https://script.google.com/macros/s/.../exec"
-            class="w-full px-3 py-2 text-xs font-mono-num bg-[#0C0E13] border border-[#272D3D] text-[#E8ECF4] focus:outline-none focus:border-[#5B8DEF]"
-          />
+          <label class="block text-[11px] text-[#8B949E] mb-1">テーマ名（タブ表示名）</label>
+          <input id="tfName" type="text" placeholder="例: 日経・BBCマクロ環境" class="w-full px-3 py-2 text-xs bg-[#121722] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
+        </div>
+
+        <div class="flex items-center justify-between p-2.5 bg-[#121722] border border-[#232B3B]">
+          <div>
+            <div class="text-xs font-bold text-[#E6EDF3]">有効 (ON/OFF)</div>
+            <div class="text-[10px] text-[#8B949E]">OFFにすると収集とタブ表示を停止</div>
+          </div>
+          <button id="tfEnabledBtn" type="button" class="sharp-switch on" aria-label="有効切替"></button>
         </div>
 
         <div>
-          <label for="inputApiToken" class="block text-[11px] text-[#8892A6] mb-1">API_TOKEN</label>
-          <div class="flex gap-1.5">
-            <input
-              id="inputApiToken"
-              type="password"
-              placeholder="GASのスクリプトプロパティと同じ値"
-              class="flex-1 px-3 py-2 text-xs font-mono-num bg-[#0C0E13] border border-[#272D3D] text-[#E8ECF4] focus:outline-none focus:border-[#5B8DEF]"
-            />
-            <button
-              id="btnToggleTokenVis"
-              type="button"
-              class="px-3 py-2 text-[11px] border border-[#272D3D] bg-[#0C0E13] text-[#8892A6] hover:text-[#E8ECF4]"
-            >
-              表示
-            </button>
+          <span class="block text-[11px] text-[#8B949E] mb-1.5">テーマカラー（カード左線・バッジ色）</span>
+          <div id="tfColorPalette" class="grid grid-cols-6 gap-1.5">
+            <!-- JS描画 -->
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-2.5">
+          <div>
+            <label for="tfMode" class="block text-[11px] text-[#8B949E] mb-1">取得方式</label>
+            <select id="tfMode" class="w-full px-2.5 py-2 text-xs bg-[#121722] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]">
+              <option value="RSS_TITLE">RSS見出し抽出 (RSS_TITLE)</option>
+              <option value="WEB_SEARCH">Google検索 (WEB_SEARCH)</option>
+            </select>
+          </div>
+          <div>
+            <label for="tfCount" class="block text-[11px] text-[#8B949E] mb-1">取得件数 (3〜15件)</label>
+            <input id="tfCount" type="number" min="3" max="15" value="5" class="w-full px-2.5 py-2 text-xs font-mono-num bg-[#121722] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
           </div>
         </div>
 
         <div>
-          <label for="inputMemoUrl" class="block text-[11px] text-[#8892A6] mb-1">思考メモアプリURL（任意・ヘッダーリンク用）</label>
-          <input
-            id="inputMemoUrl"
-            type="url"
-            placeholder="https://..."
-            class="w-full px-3 py-2 text-xs font-mono-num bg-[#0C0E13] border border-[#272D3D] text-[#E8ECF4] focus:outline-none focus:border-[#5B8DEF]"
-          />
+          <label for="tfSources" class="block text-[11px] text-[#8B949E] mb-1">対象ソース（カンマ区切り）</label>
+          <input id="tfSources" type="text" placeholder="例: nikkei, bbc または site:x.com, note.com, zenn.dev" class="w-full px-3 py-2 text-xs font-mono-num bg-[#121722] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
+        </div>
+
+        <div class="flex items-center justify-between p-2.5 bg-[#121722] border border-[#232B3B]">
+          <div>
+            <div class="text-xs font-bold text-[#E6EDF3]">重複排除（過去ログ照合）</div>
+            <div class="text-[10px] text-[#8B949E]">過去60日分の既出トピックを除外</div>
+          </div>
+          <button id="tfDedupBtn" type="button" class="sharp-switch on" aria-label="重複排除切替"></button>
+        </div>
+
+        <div>
+          <label for="tfPrompt" class="block text-[11px] text-[#8B949E] mb-1">抽出・分析プロンプト</label>
+          <textarea id="tfPrompt" rows="5" placeholder="抽出条件や要約の粒度を記述..." class="w-full px-3 py-2 text-xs bg-[#121722] border border-[#232B3B] text-[#E6EDF3] leading-relaxed focus:outline-none focus:border-[#5B8DEF]"></textarea>
         </div>
       </div>
 
-      <div class="flex items-center gap-2 pt-3 border-t border-[#272D3D]">
-        <button
-          id="btnClearSettings"
-          type="button"
-          class="px-3 py-2.5 text-xs border border-[#272D3D] bg-[#0C0E13] text-[#EF4444] hover:bg-[#1B1F2B]"
-        >
-          設定をクリア
+      <!-- フッター（一覧時: GAS保存 / 編集時: 適用して戻る） -->
+      <div id="themeListFooter" class="px-4 py-3 bg-[#121722] border-t border-[#232B3B] flex items-center gap-2 flex-shrink-0">
+        <button id="btnSaveAllThemes" type="button" class="w-full py-2.5 text-xs font-bold bg-[#5B8DEF] text-[#0B0E14] disabled:opacity-50">
+          設定を保存（スプレッドシートへ反映）
         </button>
-        <button
-          id="btnSaveSettings"
-          type="button"
-          class="flex-1 py-2.5 text-xs font-bold tracking-wider bg-[#5B8DEF] text-[#0C0E13] hover:opacity-90"
-        >
-          保存して接続
-        </button>
+      </div>
+      <div id="themeEditFooter" class="hidden px-4 py-3 bg-[#121722] border-t border-[#232B3B] flex items-center gap-2 flex-shrink-0">
+        <button id="btnCancelThemeEdit" type="button" class="px-4 py-2.5 text-xs border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">戻る</button>
+        <button id="btnApplyThemeEdit" type="button" class="flex-1 py-2.5 text-xs font-bold bg-[#5B8DEF] text-[#0B0E14]">この枠の変更を反映</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 設定モーダル (GAS接続) ==================== -->
+  <div id="settingsModal" class="hidden fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-3.5">
+    <div class="w-full max-w-[480px] bg-[#121722] border border-[#344057] p-4 space-y-3.5">
+      <div class="flex items-center justify-between border-b border-[#232B3B] pb-2.5">
+        <div>
+          <div class="text-[10px] font-mono-num text-[#5B8DEF]">SETTINGS // LOCAL STORAGE ONLY</div>
+          <h3 class="text-sm font-bold text-[#E6EDF3] mt-0.5">GAS API 接続設定</h3>
+        </div>
+        <button id="btnCloseSettings" type="button" class="px-2.5 py-1 text-xs border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">閉じる</button>
+      </div>
+      <p class="text-[11px] text-[#8B949E] leading-relaxed">
+        認証情報はこの端末の <code class="font-mono-num text-[#E6EDF3]">localStorage</code> にのみ保存されます。未設定時はデモモードで動作します。
+      </p>
+      <div class="space-y-3">
+        <div>
+          <label for="inputGasUrl" class="block text-[11px] text-[#8B949E] mb-1">GAS Web App URL</label>
+          <input id="inputGasUrl" type="url" placeholder="https://script.google.com/macros/s/.../exec" class="w-full px-3 py-2 text-xs font-mono-num bg-[#0B0E14] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
+        </div>
+        <div>
+          <label for="inputApiToken" class="block text-[11px] text-[#8B949E] mb-1">API_TOKEN</label>
+          <div class="flex gap-1.5">
+            <input id="inputApiToken" type="password" placeholder="GASのAPI_TOKEN" class="flex-1 px-3 py-2 text-xs font-mono-num bg-[#0B0E14] border border-[#232B3B] text-[#E6EDF3] focus:outline-none focus:border-[#5B8DEF]" />
+            <button id="btnToggleTokenVis" type="button" class="px-3 py-2 text-[11px] border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">表示</button>
+          </div>
+        </div>
+      </div>
+      <div class="flex items-center gap-2 pt-2.5 border-t border-[#232B3B]">
+        <button id="btnClearSettings" type="button" class="px-3 py-2 text-xs border border-[#232B3B] bg-[#0B0E14] text-[#EF4444]">クリア</button>
+        <button id="btnSaveSettings" type="button" class="flex-1 py-2 text-xs font-bold bg-[#5B8DEF] text-[#0B0E14]">保存して接続</button>
       </div>
     </div>
   </div>
 
   <!-- ==================== Toast Notification ==================== -->
-  <div id="toast" class="hidden fixed top-16 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[500px] bg-[#1B1F2B] border border-[#5B8DEF] px-4 py-3 text-xs text-[#E8ECF4] shadow-lg">
+  <div id="toast" class="hidden fixed top-14 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-[460px] bg-[#19202E] border border-[#5B8DEF] border-l-4 px-3.5 py-2.5 text-xs text-[#E6EDF3] shadow-xl">
     <span id="toastMessage"></span>
   </div>
 
   <script>
-    /**
-     * 2027 AI生活OS - Integrated Portal (M1 Live GAS + M2/M3)
-     */
     (function () {
       'use strict';
 
-      // ============================================================
-      // 1. 定数・設定
-      // ============================================================
-      const KEYS = {
-        GAS_URL: 'lifeos_gas_url',
-        TOKEN: 'lifeos_api_token',
-        MEMO_URL: 'lifeos_memo_url',
-        PROTOCOL_PREFIX: 'lifeos_protocol_'
+      // =========================================================================
+      // 1. 定数・カラー定義
+      // =========================================================================
+      const STORAGE_KEYS = {
+        GAS_URL: 'os_gas_url',
+        API_TOKEN: 'os_api_token',
+        READ_IDS: 'os_news_read_ids',
+        PROTOCOL_PREFIX: 'os_protocol_'
+      };
+
+      const THEME_COLORS = {
+        amber:   { hex: '#F59E0B', label: 'Amber' },
+        cyan:    { hex: '#06B6D4', label: 'Cyan' },
+        emerald: { hex: '#10B981', label: 'Emerald' },
+        violet:  { hex: '#8B5CF6', label: 'Violet' },
+        rose:    { hex: '#F43F5E', label: 'Rose' },
+        slate:   { hex: '#94A3B8', label: 'Slate' }
       };
 
       const STATUS_STYLES = {
-        GREEN:    { color: '#22C55E', label: 'GREEN // 正常', notify: false },
+        GREEN:    { color: '#10B981', label: 'GREEN // 正常', notify: false },
         LEARNING: { color: '#60A5FA', label: 'LEARNING // ベースライン学習中', notify: false },
-        CAUTION:  { color: '#F59E0B', label: 'CAUTION // 注意アラート', notify: false },
-        DANGER:   { color: '#EF4444', label: 'DANGER // 危険アラート', notify: true },
-        RED_SPO2: { color: '#DC2626', label: 'RED_SPO2 // 受診推奨（安全網）', notify: true }
+        CAUTION:  { color: '#F59E0B', label: 'CAUTION // 注意', notify: false },
+        DANGER:   { color: '#EF4444', label: 'DANGER // 危険', notify: true },
+        RED_SPO2: { color: '#DC2626', label: 'RED_SPO2 // 受診推奨', notify: true }
       };
 
       const PROTOCOL_ITEMS = [
@@ -601,17 +645,20 @@
         '必要に応じ亜鉛トローチ（クエン酸不使用・短期）を検討'
       ];
 
-      // ============================================================
+      // =========================================================================
       // 2. ユーティリティ
-      // ============================================================
+      // =========================================================================
       function getTokyoDateStr(offsetDays = 0) {
         const now = new Date();
-        const tokyoMs = now.getTime() + (now.getTimezoneOffset() + 540) * 60000 + offsetDays * 86400000;
-        const d = new Date(tokyoMs);
-        const y = d.getFullYear();
-        const m = String(d.getMonth() + 1).padStart(2, '0');
-        const day = String(d.getDate()).padStart(2, '0');
-        return `${y}-${m}-${day}`;
+        const ms = now.getTime() + (now.getTimezoneOffset() + 540) * 60000 + offsetDays * 86400000;
+        const d = new Date(ms);
+        return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+      }
+
+      function fmtMMDD(dateStr) {
+        if (!dateStr) return '—';
+        const m = String(dateStr).match(/\d{4}[-/](\d{2})[-/](\d{2})/);
+        return m ? `${m[1]}/${m[2]}` : String(dateStr);
       }
 
       function fmtNum(val, digits = 1, fallback = '—') {
@@ -636,29 +683,22 @@
         return m ? m[1] : String(str);
       }
 
-      function fmtMMDD(dateStr) {
-        if (!dateStr) return '—';
-        const m = String(dateStr).match(/\d{4}[-/](\d{2})[-/](\d{2})/);
-        return m ? `${m[1]}/${m[2]}` : dateStr;
-      }
-
-      function isSyncRecent(lastSyncStr) {
-        if (!lastSyncStr) return false;
-        const m = String(lastSyncStr).match(/(\d{4})[-/](\d{2})[-/](\d{2})/);
-        if (!m) return false;
-        const syncDay = `${m[1]}-${m[2]}-${m[3]}`;
-        return syncDay === getTokyoDateStr(0) || syncDay === getTokyoDateStr(-1);
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
       let toastTimer = null;
       function showToast(msg, isError = false) {
         const el = document.getElementById('toast');
-        const msgEl = document.getElementById('toastMessage');
-        msgEl.textContent = msg;
+        document.getElementById('toastMessage').textContent = msg;
         el.style.borderColor = isError ? '#EF4444' : '#5B8DEF';
         el.classList.remove('hidden');
         if (toastTimer) clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.add('hidden'), 3000);
+        toastTimer = setTimeout(() => el.classList.add('hidden'), 2800);
       }
 
       function copyToClipboard(text) {
@@ -675,317 +715,376 @@
         return ok;
       }
 
-      // ============================================================
-      // 3. デモデータ生成（GAS未設定時用）
-      // ============================================================
-      function buildDemoPayload(level) {
-        const today = getTokyoDateStr(0);
-        const days = [6, 5, 4, 3, 2, 1, 0].map(i => getTokyoDateStr(-i));
-
-        const baseToday = {
-          date: today,
-          sleepHrMean: 51.4, sleepHrMin: 47, rhr: 53,
-          sleepHours: 7.2, bedTime: `${days[5]} 23:25`, wakeTime: `${today} 06:40`,
-          steps: 8420, spo2: null, runMin: 30, runEndTime: `${today} 07:30`,
-          clockIn: `${today} 09:00`, clockOut: `${today} 18:30`,
-          workHours: 8.5, interShiftH: 13.5, marginH: 3.2,
-          symptomFlag: false, sickExclude: false,
-          effectiveHr: 51.4, blHr: 51.0, diffHr: 0.4, zHr: 0.2,
-          lateRunFlag: false, acwr: 1.05, loadCaution: false, bioDay1: false,
-          alertLevel: 'GREEN',
-          alertReason: '全指標が28日ベースラインの正常範囲内です。'
-        };
-
-        if (level === 'LEARNING') {
-          Object.assign(baseToday, {
-            diffHr: null, zHr: null, alertLevel: 'LEARNING',
-            alertReason: '個人ベースラインの統計算出に必要な14日間のデータを蓄積中です。'
-          });
-        } else if (level === 'CAUTION') {
-          Object.assign(baseToday, {
-            sleepHrMean: 54.1, sleepHrMin: 50, sleepHours: 6.1, workHours: 11.2,
-            diffHr: 3.1, zHr: 1.7, lateRunFlag: true, acwr: 1.38, loadCaution: true, bioDay1: true,
-            alertLevel: 'CAUTION',
-            alertReason: '単夜心拍上昇 (+3.1 bpm) / 直近7日労働 51.5h / 就寝4h以内ランあり'
-          });
-        } else if (level === 'DANGER') {
-          Object.assign(baseToday, {
-            sleepHrMean: 54.8, sleepHrMin: 51, sleepHours: 5.5, workHours: 12.2,
-            steps: 5120, symptomFlag: true, diffHr: 3.6, zHr: 2.1, acwr: 1.54, loadCaution: true, bioDay1: true,
-            alertLevel: 'DANGER',
-            alertReason: '睡眠中心拍2夜連続上昇 (+3.6 bpm) × 上流過負荷 × 体調違和感ON'
-          });
-        } else if (level === 'RED_SPO2') {
-          Object.assign(baseToday, {
-            sleepHrMean: 55.2, sleepHrMin: 52, sleepHours: 8.1, spo2: 93,
-            steps: 3180, symptomFlag: true, sickExclude: true, diffHr: 4.0, zHr: 2.4,
-            alertLevel: 'RED_SPO2',
-            alertReason: '当日任意測定 SpO2 93%（臨床安全網ライン以下）＋ 違和感ON'
-          });
+      // 既読管理 (localStorage)
+      function loadReadIds() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEYS.READ_IDS);
+          return new Set(raw ? JSON.parse(raw) : []);
+        } catch (_) {
+          return new Set();
         }
-
-        const history7d = [
-          { date: days[0], alertLevel: 'GREEN', sleepHours: 7.1, diffHr: -0.2, workHours: 8.5, runMin: 0, symptomFlag: false },
-          { date: days[1], alertLevel: 'GREEN', sleepHours: 6.8, diffHr: 0.5, workHours: 9.2, runMin: 35, symptomFlag: false },
-          { date: days[2], alertLevel: 'GREEN', sleepHours: 7.5, diffHr: 0.1, workHours: 0, runMin: 45, symptomFlag: false },
-          { date: days[3], alertLevel: 'GREEN', sleepHours: 7.3, diffHr: 0.3, workHours: 0, runMin: 0, symptomFlag: false },
-          { date: days[4], alertLevel: 'CAUTION', sleepHours: 6.2, diffHr: 1.8, workHours: 10.5, runMin: 30, symptomFlag: false },
-          { date: days[5], alertLevel: level === 'DANGER' ? 'CAUTION' : 'GREEN', sleepHours: 6.4, diffHr: level === 'DANGER' ? 3.2 : 0.7, workHours: 10.8, runMin: 0, symptomFlag: false },
-          baseToday
-        ];
-
-        return {
-          status: 'ok',
-          generatedAt: `${today} 21:00:00`,
-          lastSync: `${today} 07:45:00`,
-          today: baseToday,
-          history7d,
-          weeklySummary: {
-            generatedAt: `${days[3]} 21:00:00`,
-            period: `${days[0]} 〜 ${today}`,
-            trend: level === 'DANGER' ? '過負荷警戒' : '概ね安定推移',
-            summary: '直近7日間の睡眠中心拍は安定圏内を維持していますが、平日後半にかけて労働時間が積み上がり睡眠時間が短縮傾向にあります。',
-            action: '・残業が10hを超えた日は夜ランを中止して就寝を前倒し\n・週合計50h手前での調整と睡眠7h確保を最優先'
-          },
-          missingToday: level === 'GREEN' ? [] : ['退勤打刻']
-        };
       }
 
-      // ============================================================
-      // 4. 状態管理
-      // ============================================================
-      let demoLevel = 'GREEN';
-      let currentPayload = null;
+      function saveReadIds(set) {
+        try {
+          localStorage.setItem(STORAGE_KEYS.READ_IDS, JSON.stringify(Array.from(set).slice(-500)));
+        } catch (_) {}
+      }
 
-      // ============================================================
-      // 5. プロトコルチェック永続化
-      // ============================================================
+      // プロトコルチェック管理
       function loadProtocol(dateStr) {
         try {
-          const raw = localStorage.getItem(KEYS.PROTOCOL_PREFIX + dateStr);
-          if (raw) {
-            const arr = JSON.parse(raw);
-            if (Array.isArray(arr) && arr.length === PROTOCOL_ITEMS.length) return arr;
-          }
+          const raw = localStorage.getItem(STORAGE_KEYS.PROTOCOL_PREFIX + dateStr);
+          const arr = raw ? JSON.parse(raw) : null;
+          if (Array.isArray(arr) && arr.length === PROTOCOL_ITEMS.length) return arr;
         } catch (_) {}
         return PROTOCOL_ITEMS.map(() => false);
       }
 
       function saveProtocol(dateStr, arr) {
-        try {
-          localStorage.setItem(KEYS.PROTOCOL_PREFIX + dateStr, JSON.stringify(arr));
-        } catch (_) {}
+        try { localStorage.setItem(STORAGE_KEYS.PROTOCOL_PREFIX + dateStr, JSON.stringify(arr)); } catch (_) {}
       }
 
-      // ============================================================
-      // 6. レンダリング
-      // ============================================================
-      function renderAll(payload) {
-        currentPayload = payload;
-        const today = payload.today || {};
-        const history = Array.isArray(payload.history7d) ? payload.history7d : [];
-        const missing = Array.isArray(payload.missingToday) ? payload.missingToday : [];
+      // =========================================================================
+      // 3. デモデータ生成（日経・BBCマクロ10件 ＋ AI日常ユースケース4件）
+      // =========================================================================
+      function createDefaultDemoThemes() {
+        return [
+          {
+            id: 'theme_1', order: 1, enabled: true, name: '日経・BBCマクロ環境', color: 'amber',
+            mode: 'RSS_TITLE', count: 10, sources: 'nikkei, bbc', dedup: false,
+            prompt: '日経新聞・BBCの最新見出しから国内外ビジネスに影響の大きいマクロ環境変化を10件選定（国内5・海外5目安）。'
+          },
+          {
+            id: 'theme_2', order: 2, enabled: true, name: 'AI日常ユースケース', color: 'cyan',
+            mode: 'WEB_SEARCH', count: 4, sources: 'site:x.com, note.com, zenn.dev', dedup: true,
+            prompt: '日常生活・家事・学習をアップデートする実用AIユースケースを4件抽出。過去60日の重複は除外。'
+          },
+          { id: 'theme_3', order: 3, enabled: false, name: '', color: 'emerald', mode: 'WEB_SEARCH', count: 5, sources: '', dedup: true, prompt: '' },
+          { id: 'theme_4', order: 4, enabled: false, name: '', color: 'violet', mode: 'WEB_SEARCH', count: 5, sources: '', dedup: true, prompt: '' },
+          { id: 'theme_5', order: 5, enabled: false, name: '', color: 'rose', mode: 'RSS_TITLE', count: 5, sources: '', dedup: false, prompt: '' }
+        ];
+      }
 
-        // ヘッダー同期ステータス
-        const syncText = document.getElementById('syncStatusText');
-        const syncWarn = document.getElementById('syncWarningBadge');
-        if (payload.lastSync) {
-          syncText.textContent = `最終同期: ${String(payload.lastSync).slice(0, 16)}`;
-          syncWarn.classList.toggle('hidden', isSyncRecent(payload.lastSync));
-        } else {
-          syncText.textContent = '最終同期: 未記録';
-          syncWarn.classList.remove('hidden');
+      let demoThemesState = createDefaultDemoThemes();
+
+      function buildDemoPayload(level) {
+        const todayStr = getTokyoDateStr(0);
+        const yestStr = getTokyoDateStr(-1);
+        const days = [7, 6, 5, 4, 3, 2, 1].map(i => getTokyoDateStr(-i));
+
+        const bioLatest = {
+          date: yestStr,
+          sleepHrMean: 53.8, sleepHrMin: 49, rhr: 51,
+          sleepHours: 7.6, bedTime: `${days[5]} 23:49`, wakeTime: `${yestStr} 07:26`,
+          steps: 6617, spo2: 98, runMin: 0, acwr: 1.04, lateRunFlag: false,
+          diffHr: 0.4, zHr: 0.2, bioDay1: false
+        };
+
+        const todayRow = {
+          date: todayStr,
+          clockIn: `${todayStr} 09:00`, clockOut: `${todayStr} 18:15`,
+          workHours: 8.3, interShiftH: 14.5, symptomFlag: false, sickExclude: false,
+          loadCaution: false
+        };
+
+        let eff = { level: 'GREEN', reason: '前日生体・当日勤怠ともに28日ベースラインの正常範囲内です。' };
+        let missing = [];
+
+        if (level === 'LEARNING') {
+          bioLatest.diffHr = null; bioLatest.zHr = null;
+          eff = { level: 'LEARNING', reason: '個人ベースライン算出に必要な14日間のデータを蓄積中です。' };
+        } else if (level === 'CAUTION') {
+          bioLatest.sleepHrMean = 56.2; bioLatest.diffHr = 2.8; bioLatest.zHr = 1.7; bioLatest.bioDay1 = true;
+          todayRow.workHours = 11.2; todayRow.loadCaution = true;
+          eff = { level: 'CAUTION', reason: '単夜心拍上昇 (+2.8 bpm) / 労働負荷高止まり' };
+          missing = ['退勤打刻'];
+        } else if (level === 'DANGER') {
+          bioLatest.sleepHrMean = 57.4; bioLatest.diffHr = 3.9; bioLatest.zHr = 2.2; bioLatest.sleepHours = 5.4; bioLatest.bioDay1 = true;
+          todayRow.workHours = 12.1; todayRow.symptomFlag = true; todayRow.loadCaution = true;
+          eff = { level: 'DANGER', reason: '睡眠中心拍2夜連続上昇 (+3.9 bpm) × 過負荷 × 違和感ON' };
+        } else if (level === 'RED_SPO2') {
+          bioLatest.spo2 = 93; bioLatest.diffHr = 4.1; bioLatest.zHr = 2.4;
+          todayRow.symptomFlag = true; todayRow.sickExclude = true;
+          eff = { level: 'RED_SPO2', reason: 'SpO2 93%（臨床安全網ライン以下）＋ 違和感ON' };
         }
 
-        // 外部メモリンク表示切替
-        const memoUrl = localStorage.getItem(KEYS.MEMO_URL);
-        document.getElementById('btnExternalMemo').classList.toggle('hidden', !memoUrl);
+        const history7d = [
+          { date: days[0], alertLevel: 'GREEN', sleepHours: 7.2, diffHr: -0.1, workHours: 8.5, runMin: 0, symptomFlag: false },
+          { date: days[1], alertLevel: 'GREEN', sleepHours: 6.9, diffHr: 0.4, workHours: 9.0, runMin: 35, symptomFlag: false },
+          { date: days[2], alertLevel: 'GREEN', sleepHours: 7.5, diffHr: 0.0, workHours: 0, runMin: 45, symptomFlag: false },
+          { date: days[3], alertLevel: 'GREEN', sleepHours: 7.4, diffHr: 0.2, workHours: 0, runMin: 0, symptomFlag: false },
+          { date: days[4], alertLevel: 'CAUTION', sleepHours: 6.1, diffHr: 1.9, workHours: 10.6, runMin: 30, symptomFlag: false },
+          { date: days[5], alertLevel: level === 'DANGER' ? 'CAUTION' : 'GREEN', sleepHours: 6.5, diffHr: level === 'DANGER' ? 3.1 : 0.6, workHours: 10.2, runMin: 0, symptomFlag: false },
+          { date: yestStr, alertLevel: eff.level, sleepHours: bioLatest.sleepHours, diffHr: bioLatest.diffHr, workHours: todayRow.workHours, runMin: bioLatest.runMin, symptomFlag: todayRow.symptomFlag }
+        ];
 
-        // 1. Status Banner Card
-        const level = String(today.alertLevel || 'LEARNING').trim();
+        const demoNewsItems = [
+          // --- 今日: 日経・BBCマクロ環境 (10件 / amber) ---
+          { id: 'm01', date: todayStr, themeId: 'theme_1', source: '日経新聞', dedupChecked: false, title: '国内大手製造業、2027年度のIT投資をAIエージェント本番実装へ1.6倍拡大', summary: '主要製造業の来年度投資計画で、業務自律化向け予算が急増。PoCから基幹業務への組み込みへ明確に移行。', insight: '本業のDX/AI案件で業務フロー再設計の需要が加速。国内クラウド関連の追い風。', url: 'https://www.nikkei.com/' },
+          { id: 'm02', date: todayStr, themeId: 'theme_1', source: 'BBC Business', dedupChecked: false, title: '欧州中銀、サービスインフレ粘着を受け2027年前半の利下げペース慎重化を示唆', summary: 'ユーロ圏の賃金上昇が根強く、市場が織り込んでいた連続利下げ観測が後退。欧米金利差の縮小が鈍化。', insight: '為替の円安圧力が長引く可能性。外貨建て資産の積立継続と金利動向の注視が必要。', url: 'https://www.bbc.com/news/business' },
+          { id: 'm03', date: todayStr, themeId: 'theme_1', source: '日経新聞', dedupChecked: false, title: '日銀、春闘の賃上げ持続性を確認しつつ追加利上げのタイミングを慎重に見極め', summary: '大企業に続き中堅・中小企業でも人手不足に伴う賃上げが定着。実質金利の正常化路線を維持。', insight: '国内債券・住宅ローン金利の上昇局面に備えたキャッシュフロー設計が重要。', url: 'https://www.nikkei.com/' },
+          { id: 'm04', date: todayStr, themeId: 'theme_1', source: 'BBC Business', dedupChecked: false, title: '米半導体大手、次世代省電力データセンター向け推論チップの量産を前倒し', summary: 'AI推論の電力制約が課題となる中、高効率チップの供給が2027年Q2から本格化。API単価低下競争が加速。', insight: '個人向けAI生活OSのランニングコスト低下に直結。上位モデルの常時利用がさらに容易に。', url: 'https://www.bbc.com/news/business' },
+          { id: 'm05', date: todayStr, themeId: 'theme_1', source: '日経新聞', dedupChecked: false, title: '中堅企業のクラウド調達で「国内リージョン・学習オプトアウト」が標準要件に', summary: '金融・医療以外の一般企業でも、生成AI活用に伴うデータ主権要件を契約必須とする動きが広がる。', insight: 'エンタープライズ提案ではプライバシー・ガバナンス設計を初期段階に組み込むことが必須。', url: 'https://www.nikkei.com/' },
+          { id: 'm06', date: todayStr, themeId: 'theme_1', source: 'BBC Business', dedupChecked: false, title: '米国・EU間で重要鉱物およびAI計算基盤のサプライチェーン協調枠組みを合意', summary: '経済安全保障の観点から、半導体製造装置やクラウド基盤の調達網を同盟国間で多重化する方針を明文化。', insight: 'グローバル企業の調達コスト構造が変化。サプライチェーン関連の半導体・素材セクターに注目。', url: 'https://www.bbc.com/news/business' },
+          { id: 'm07', date: todayStr, themeId: 'theme_1', source: '日経新聞', dedupChecked: false, title: '国内電力大手、データセンター新設集中を受け送電網増強に今後5年で過去最大投資', summary: '首都圏・関西圏でのAI向けデータセンター建設ラッシュに伴い、系統増強と再エネ調達の前倒しを決定。', insight: 'インフラ・重電・冷却設備領域の中長期的な需要拡大トレンドが鮮明。', url: 'https://www.nikkei.com/' },
+          { id: 'm08', date: todayStr, themeId: 'theme_1', source: 'BBC Business', dedupChecked: false, title: '英国のフィンテック規制緩和、オープンバンキング×AI家計管理の自動決済を解禁へ', summary: 'ユーザーの事前承認のもと、AIエージェントが金利最適化やサブスク見直しを自動実行できる枠組みを整備。', insight: '日本でも数年以内に同様の自動資産管理APIが普及する先行指標として注目。', url: 'https://www.bbc.com/news/business' },
+          { id: 'm09', date: todayStr, themeId: 'theme_1', source: '日経新聞', dedupChecked: false, title: '東証、PBR1倍割れ改善に続き「人的資本・AI生産性指標」の開示拡充を要請', summary: '機関投資家との対話において、1人あたり営業利益の伸びとデジタル投資のリターン説明を求める動きが強化。', insight: '日本株の銘柄選定で「AIによる利益率改善」を定量開示する企業が再評価されやすい。', url: 'https://www.nikkei.com/' },
+          { id: 'm10', date: todayStr, themeId: 'theme_1', source: 'BBC Business', dedupChecked: false, title: '世界海運大手、紅海迂回の長期化と環境規制対応で2027年コンテナ運賃の底上げ見通し', summary: '代替燃料船への切り替えコストと航路リスクが重なり、欧州向け物流コストが高止まりする公算。', insight: '輸入物価や製造業の粗利圧迫要因として、インフレ再燃リスクを頭の片隅に置いておくべき。', url: 'https://www.bbc.com/news/business' },
+
+          // --- 今日: AI日常ユースケース (4件 / cyan) ---
+          { id: 'u01', date: todayStr, themeId: 'theme_2', source: 'X / note', dedupChecked: true, title: '家電の保証書・レシートを撮影するだけで期限リマインド＆型番検索DB化', summary: 'iPhoneショートカットで撮影→AIで「購入日・保証期限・型番・店舗」をJSON抽出し、スプレッドシートとカレンダーへ自動登録。紙保管を全廃。', insight: '既存のショートカット→GAS構成に1アクション足すだけで導入可能。年末の家電棚卸しに即転用できる。', url: 'https://note.com/' },
+          { id: 'u02', date: todayStr, themeId: 'theme_2', source: 'X / Zenn', dedupChecked: true, title: '冷蔵庫の中身を30秒の音声メモで話すだけ→3日分の献立＆不足食材リスト生成', summary: '帰宅途中に残食材を音声入力すると、高タンパク・15分調理の条件で3日分の献立と買い足しリストだけをLINEへ返す運用。', insight: 'M3の音声ブリーフィングの最後に10秒足すだけで、毎日の献立決め疲れをゼロ化できる。', url: 'https://zenn.dev/' },
+          { id: 'u03', date: todayStr, themeId: 'theme_2', source: 'X / note', dedupChecked: true, title: '英語ポッドキャストを毎朝3分の日本語音声ダイジェストに自動変換', summary: 'RSSで新着を検知し、文字起こし→重要3点要約→日本語音声化して通勤プレイリストへ自動追加。気になる回だけ本編を聴く二段階運用。', insight: 'ランニング中のインプットに好相性。M2のRSSパイプラインをそのまま応用できる。', url: 'https://note.com/' },
+          { id: 'u04', date: todayStr, themeId: 'theme_2', source: 'X / Zenn', dedupChecked: true, title: '旅行予約メールをGmailトリガーで解析し、1枚の時系列行動表を自動生成', summary: '航空券・ホテルの確認メールから日時・予約番号・チェックイン時刻を自動抽出し、旅先でメール検索せずに済む一覧表を作成。', insight: 'GASのGmailトリガーで簡単に再現可能。2027年の出張・旅行時の認知負荷を大幅削減。', url: 'https://zenn.dev/' },
+
+          // --- 昨日: フィルタ確認用 (2件) ---
+          { id: 'y01', date: yestStr, themeId: 'theme_1', source: '日経新聞', dedupChecked: false, title: '国内SaaS市場、従量課金から「成果報酬型AIエージェント課金」への転換が本格化', summary: 'ID課金の頭打ちを受け、処理件数や解決タスク数に応じた新料金体系を採用するベンダーが急増。', insight: '法人IT予算の組み方が変化。ツール選定時のROI評価軸をアップデートする好機。', url: 'https://www.nikkei.com/' },
+          { id: 'y02', date: yestStr, themeId: 'theme_2', source: 'X / note', dedupChecked: true, title: '健康診断PDFをマスク処理してAIへ渡し、過去3年分の経年変化レポートを作成', summary: '個人情報を伏せた数値表だけをAIに読み込ませ、基準値内でも悪化傾向にある項目を早期に洗い出す個人活用術。', insight: 'M1のウェアラブル日次監視と組み合わせることで、年次×日次の二層ヘルスケアが完成する。', url: 'https://note.com/' }
+        ];
+
+        return {
+          status: 'ok',
+          generatedAt: `${todayStr} 21:00:00`,
+          lastSync: `${todayStr} 06:30:00`,
+          todayDate: todayStr,
+          bioDate: yestStr,
+          today: todayRow,
+          bioLatest,
+          effectiveStatus: eff,
+          history7d,
+          weeklySummary: {
+            generatedAt: `${days[3]} 21:00:00`,
+            period: `${days[0]} 〜 ${yestStr}`,
+            trend: level === 'DANGER' ? '過負荷警戒' : '安定推移',
+            summary: '直近7日間の睡眠中心拍は安定圏内を維持しています。平日後半の残業増加に合わせて睡眠確保を意識するとさらに安定します。',
+            action: '・残業10h超の日は夜ランを休止して就寝を前倒し\n・週合計労働50h手前での調整を継続'
+          },
+          missingItems: missing,
+          news: {
+            lastNewsSync: `${todayStr} 06:30:00`,
+            themes: JSON.parse(JSON.stringify(demoThemesState)),
+            items: demoNewsItems
+          }
+        };
+      }
+
+      // =========================================================================
+      // 4. アプリケーション状態
+      // =========================================================================
+      const state = {
+        activeTab: 'm1',
+        demoLevel: 'LEARNING',
+        payload: null,
+        readIds: loadReadIds(),
+        newsDensity: 'standard',   // 'standard' | 'compact'
+        newsDateFilter: 'today',   // 'today' | 'yesterday' | 'week'
+        newsThemeFilter: 'all',    // 'all' | themeId
+        newsUnreadOnly: false,
+        // テーマ設定モーダル用ドラフト
+        draftThemes: [],
+        editingThemeId: null,
+        editFormColor: 'amber',
+        editFormEnabled: true,
+        editFormDedup: false
+      };
+
+      function isLiveMode() {
+        return Boolean((localStorage.getItem(STORAGE_KEYS.GAS_URL) || '').trim());
+      }
+
+      // =========================================================================
+      // 5. レンダリング: ヘッダー・M1（健康）
+      // =========================================================================
+      function renderHeader() {
+        const live = isLiveMode();
+        const badge = document.getElementById('connBadge');
+        badge.textContent = live ? 'LIVE' : 'DEMO';
+        badge.style.color = live ? '#10B981' : '#5B8DEF';
+        badge.style.borderColor = live ? '#10B981' : '#232B3B';
+
+        document.getElementById('demoBanner').classList.toggle('hidden', live);
+        if (!live) {
+          document.querySelectorAll('.demo-switch-btn').forEach(btn => {
+            const active = btn.dataset.demo === state.demoLevel;
+            const col = STATUS_STYLES[btn.dataset.demo].color;
+            btn.style.borderColor = active ? col : '#232B3B';
+            btn.style.color = active ? col : '#8B949E';
+          });
+        }
+
+        // タブ連動アクションボタン
+        document.getElementById('btnHeaderManual').classList.toggle('hidden', state.activeTab !== 'm1');
+        document.getElementById('btnHeaderThemes').classList.toggle('hidden', state.activeTab !== 'm2');
+
+        if (state.payload) {
+          const sync = state.payload.lastSync ? String(state.payload.lastSync).slice(5, 16) : '未記録';
+          document.getElementById('syncStatusText').textContent = `最終同期: ${sync}`;
+
+          const themes = (state.payload.news && Array.isArray(state.payload.news.themes)) ? state.payload.news.themes : [];
+          const activeCnt = themes.filter(t => t.enabled && t.name && t.name.trim()).length;
+          document.getElementById('headerThemeCount').textContent = `${activeCnt}/5`;
+        }
+      }
+
+      function renderM1() {
+        const p = state.payload;
+        if (!p) return;
+
+        const todayDate = p.todayDate || getTokyoDateStr(0);
+        const bioDate = p.bioDate || getTokyoDateStr(-1);
+        const today = p.today || {};
+        const bio = p.bioLatest || {};
+        const eff = p.effectiveStatus || { level: today.alertLevel || 'LEARNING', reason: today.alertReason || '' };
+        const history = Array.isArray(p.history7d) ? p.history7d : [];
+        const missing = Array.isArray(p.missingItems) ? p.missingItems : [];
+
+        // 1. Status Card
+        const level = String(eff.level || 'LEARNING').trim();
         const st = STATUS_STYLES[level] || STATUS_STYLES.LEARNING;
 
         const statusCard = document.getElementById('statusCard');
         statusCard.style.borderLeftColor = st.color;
-        document.getElementById('statusTargetDate').textContent = today.date || getTokyoDateStr(0);
+        document.getElementById('statusTodayDate').textContent = todayDate;
 
-        const levelEl = document.getElementById('statusLevelLabel');
-        levelEl.textContent = st.label;
-        levelEl.style.color = st.color;
-
-        document.getElementById('statusReasonText').textContent =
-          today.alertReason || (level === 'GREEN' ? '異常は検知されていません。' : '判定要因データなし');
+        const labelEl = document.getElementById('statusLevelLabel');
+        labelEl.textContent = st.label;
+        labelEl.style.color = st.color;
+        document.getElementById('statusReasonText').textContent = eff.reason || '異常は検知されていません。';
 
         const lineBadge = document.getElementById('linePolicyBadge');
-        if (st.notify) {
-          lineBadge.textContent = 'LINE: 即時通知対象';
-          lineBadge.style.borderColor = st.color;
-          lineBadge.style.color = st.color;
-        } else {
-          lineBadge.textContent = 'LINE: サイレント';
-          lineBadge.style.borderColor = '#272D3D';
-          lineBadge.style.color = '#8892A6';
-        }
+        lineBadge.textContent = st.notify ? 'LINE: 即時通知対象' : 'LINE: サイレント';
+        lineBadge.style.borderColor = st.notify ? st.color : '#232B3B';
+        lineBadge.style.color = st.notify ? st.color : '#8B949E';
 
-        // 本日ウェアラブル未同期時のフォールバック判定
-        const noWearableToday = (today.sleepHours === null || today.sleepHours === undefined) &&
-                                (today.steps === null || today.steps === undefined);
-        let wearableSrc = today;
-        const fallbackNote = document.getElementById('wearableFallbackNote');
+        // 前日生体 × 当日勤怠 基準表示
+        const hasBio = (bio.sleepHours !== null && bio.sleepHours !== undefined) || (bio.steps !== null && bio.steps !== undefined);
+        document.getElementById('bioBasisText').textContent =
+          `生体: 前日確定 (${fmtMMDD(bio.date || bioDate)}) / 勤怠・体調: 本日 (${fmtMMDD(todayDate)})`;
+        const syncBadge = document.getElementById('bioSyncStateBadge');
+        syncBadge.textContent = hasBio ? '同期正常' : '前日未同期';
+        syncBadge.style.color = hasBio ? '#10B981' : '#F59E0B';
 
-        if (noWearableToday && history.length > 0) {
-          const latestWearable = [...history].reverse().find(
-            r => (r.sleepHours !== null && r.sleepHours !== undefined) || (r.steps !== null && r.steps !== undefined)
-          );
-          if (latestWearable) {
-            wearableSrc = latestWearable;
-            document.getElementById('fallbackDateLabel').textContent = latestWearable.date;
-            fallbackNote.classList.remove('hidden');
-          } else {
-            fallbackNote.classList.add('hidden');
-          }
-        } else {
-          fallbackNote.classList.add('hidden');
-        }
-
-        // DANGER プロトコル / RED_SPO2 安全網
+        // DANGER プロトコル / RED_SPO2
         const dangerCard = document.getElementById('dangerProtocolCard');
         if (level === 'DANGER') {
           dangerCard.classList.remove('hidden');
-          renderProtocolChecklist(today.date || getTokyoDateStr(0));
+          renderProtocolChecklist(todayDate);
         } else {
           dangerCard.classList.add('hidden');
         }
         document.getElementById('redSpo2Card').classList.toggle('hidden', level !== 'RED_SPO2');
 
-        // 2. Missing Today Bar
-        const missingBar = document.getElementById('missingTodayBar');
+        // 2. Missing Bar
+        const missingBar = document.getElementById('missingBar');
         if (missing.length > 0) {
-          document.getElementById('missingTodayText').textContent = missing.join(' / ');
+          document.getElementById('missingText').textContent = missing.join(' / ');
           missingBar.classList.remove('hidden');
         } else {
           missingBar.classList.add('hidden');
         }
 
         // 3. 6-Metric Grid
-        const w = wearableSrc;
-        document.getElementById('metricsDateCaption').textContent =
-          wearableSrc === today ? `対象日: ${today.date || '—'}` : `生体: ${w.date} / 勤怠: ${today.date || '—'}`;
-
+        document.getElementById('metricsCaption').textContent = `生体: ${fmtMMDD(bio.date || bioDate)} / 勤怠: ${fmtMMDD(todayDate)}`;
         const cards = [
           {
             title: '睡眠中心拍',
-            main: w.sleepHrMean !== null && w.sleepHrMean !== undefined ? `${fmtNum(w.sleepHrMean, 1)} bpm` : '—',
-            sub: `最低 ${fmtNum(w.sleepHrMin, 0)} / RHR ${fmtNum(w.rhr, 0)} / 乖離 ${fmtSigned(w.diffHr, 'bpm')}, Z=${fmtNum(w.zHr, 1)}`,
-            highlight: Boolean(w.bioDay1)
+            main: bio.sleepHrMean != null ? `${fmtNum(bio.sleepHrMean, 1)} bpm` : '—',
+            sub: `最低 ${fmtNum(bio.sleepHrMin, 0)} / RHR ${fmtNum(bio.rhr, 0)} / 乖離 ${fmtSigned(bio.diffHr, 'bpm')}`,
+            hl: Boolean(bio.bioDay1)
           },
           {
             title: '睡眠時間',
-            main: w.sleepHours !== null && w.sleepHours !== undefined ? `${fmtNum(w.sleepHours, 1)} h` : '—',
-            sub: `${fmtTimeOnly(w.bedTime)} 〜 ${fmtTimeOnly(w.wakeTime)}`,
-            highlight: w.sleepHours !== null && w.sleepHours !== undefined && Number(w.sleepHours) < 6.0
+            main: bio.sleepHours != null ? `${fmtNum(bio.sleepHours, 1)} h` : '—',
+            sub: `${fmtTimeOnly(bio.bedTime)} 〜 ${fmtTimeOnly(bio.wakeTime)}`,
+            hl: bio.sleepHours != null && Number(bio.sleepHours) < 6.0
           },
           {
             title: '勤怠・労働',
-            main: today.workHours !== null && today.workHours !== undefined ? `${fmtNum(today.workHours, 1)} h` : '—',
-            sub: `出勤 ${fmtTimeOnly(today.clockIn)} / 退勤 ${fmtTimeOnly(today.clockOut)} / 間隔 ${fmtNum(today.interShiftH, 1)}h`,
-            highlight: Boolean(today.loadCaution)
+            main: today.workHours != null ? `${fmtNum(today.workHours, 1)} h` : '—',
+            sub: `出勤 ${fmtTimeOnly(today.clockIn)} / 退勤 ${fmtTimeOnly(today.clockOut)}`,
+            hl: Boolean(today.loadCaution)
           },
           {
             title: '歩数',
-            main: w.steps !== null && w.steps !== undefined ? `${fmtInt(w.steps)} 歩` : '—',
-            sub: `対象日: ${fmtMMDD(w.date)}`,
-            highlight: false
+            main: bio.steps != null ? `${fmtInt(bio.steps)} 歩` : '—',
+            sub: `対象日: ${fmtMMDD(bio.date || bioDate)}`,
+            hl: false
           },
           {
             title: 'ラン・負荷',
-            main: `${fmtNum(w.runMin, 0, '0')} 分`,
-            sub: `ACWR ${fmtNum(w.acwr, 2)} / 夜ラン ${w.lateRunFlag ? 'あり' : 'なし'}`,
-            highlight: Boolean(w.lateRunFlag) || (w.acwr !== null && Number(w.acwr) > 1.5)
+            main: `${fmtNum(bio.runMin, 0, '0')} 分`,
+            sub: `ACWR ${fmtNum(bio.acwr, 2)} / 夜ラン ${bio.lateRunFlag ? 'あり' : 'なし'}`,
+            hl: Boolean(bio.lateRunFlag) || (bio.acwr != null && Number(bio.acwr) > 1.5)
           },
           {
             title: 'SpO2・フラグ',
-            main: w.spo2 !== null && w.spo2 !== undefined ? `${fmtNum(w.spo2, 0)} %` : '未測定',
+            main: bio.spo2 != null ? `${fmtNum(bio.spo2, 0)} %` : '未測定',
             sub: `違和感 ${today.symptomFlag ? 'ON' : 'OFF'} / 除外 ${today.sickExclude ? 'ON' : 'OFF'}`,
-            highlight: Boolean(today.symptomFlag) || (w.spo2 !== null && Number(w.spo2) <= 94)
+            hl: Boolean(today.symptomFlag) || (bio.spo2 != null && Number(bio.spo2) <= 94)
           }
         ];
 
         document.getElementById('metricsGrid').innerHTML = cards.map(c => `
-          <div class="bg-[#141720] p-3 flex flex-col justify-between gap-1.5">
-            <div class="text-[10px] tracking-wider text-[#8892A6]">${c.title}</div>
-            <div class="text-sm sm:text-base font-bold font-mono-num" style="color:${c.highlight ? st.color : '#E8ECF4'}">${c.main}</div>
-            <div class="text-[10px] font-mono-num text-[#8892A6] leading-snug">${c.sub}</div>
+          <div class="bg-[#121722] p-3 flex flex-col justify-between gap-1">
+            <div class="text-[10px] text-[#8B949E]">${c.title}</div>
+            <div class="text-sm sm:text-base font-bold font-mono-num" style="color:${c.hl ? st.color : '#E6EDF3'}">${c.main}</div>
+            <div class="text-[10px] font-mono-num text-[#8B949E] leading-snug">${c.sub}</div>
           </div>
         `).join('');
 
-        // 4. 7-Day History Table (newest first)
+        // 4. 7-Day History Table
         const reversed = [...history].reverse();
         const tbody = document.getElementById('historyTableBody');
         if (reversed.length === 0) {
-          tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-[#8892A6]">履歴データがありません</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="7" class="py-4 text-center text-[#8B949E]">履歴データなし</td></tr>`;
         } else {
           tbody.innerHTML = reversed.map(r => {
             const rl = String(r.alertLevel || 'LEARNING').trim();
             const rs = STATUS_STYLES[rl] || STATUS_STYLES.LEARNING;
-            const shortBadge = rl === 'RED_SPO2' ? 'SPO2' : rl === 'LEARNING' ? 'LEARN' : rl;
+            const shortB = rl === 'RED_SPO2' ? 'SPO2' : rl === 'LEARNING' ? 'LEARN' : rl;
             return `
-              <tr class="hover:bg-[#1B1F2B]">
-                <td class="py-2 px-2.5 text-[#E8ECF4]">${fmtMMDD(r.date)}</td>
-                <td class="py-2 px-1.5">
-                  <span class="inline-block px-1.5 py-0.5 text-[9px] font-bold border" style="color:${rs.color};border-color:${rs.color};background:#0C0E13;">
-                    ${shortBadge}
-                  </span>
-                </td>
-                <td class="py-2 px-1.5 text-right text-[#E8ECF4]">${fmtNum(r.sleepHours, 1)}</td>
-                <td class="py-2 px-1.5 text-right text-[#E8ECF4]">${fmtSigned(r.diffHr, '', 1)}</td>
-                <td class="py-2 px-1.5 text-right text-[#8892A6]">${fmtNum(r.workHours, 1)}</td>
-                <td class="py-2 px-1.5 text-right text-[#8892A6]">${fmtNum(r.runMin, 0, '0')}</td>
-                <td class="py-2 px-2.5 text-center ${r.symptomFlag ? 'text-[#EF4444] font-bold' : 'text-[#8892A6]'}">${r.symptomFlag ? 'ON' : '-'}</td>
+              <tr class="hover:bg-[#19202E]">
+                <td class="py-2 px-2.5 text-[#E6EDF3]">${fmtMMDD(r.date)}</td>
+                <td class="py-2 px-1.5"><span class="inline-block px-1.5 py-0.5 text-[9px] font-bold border" style="color:${rs.color};border-color:${rs.color};background:#0B0E14;">${shortB}</span></td>
+                <td class="py-2 px-1.5 text-right text-[#E6EDF3]">${fmtNum(r.sleepHours, 1)}</td>
+                <td class="py-2 px-1.5 text-right text-[#E6EDF3]">${fmtSigned(r.diffHr, '', 1)}</td>
+                <td class="py-2 px-1.5 text-right text-[#8B949E]">${fmtNum(r.workHours, 1)}</td>
+                <td class="py-2 px-1.5 text-right text-[#8B949E]">${fmtNum(r.runMin, 0, '0')}</td>
+                <td class="py-2 px-2.5 text-center ${r.symptomFlag ? 'text-[#EF4444] font-bold' : 'text-[#8B949E]'}">${r.symptomFlag ? 'ON' : '-'}</td>
               </tr>
             `;
           }).join('');
         }
 
         // 5. Weekly Summary
-        const ws = payload.weeklySummary;
+        const ws = p.weeklySummary;
         if (ws) {
           document.getElementById('weeklyTrendBadge').textContent = ws.trend || '週次集計';
           document.getElementById('weeklyPeriod').textContent = ws.period || '—';
-          document.getElementById('weeklyGeneratedAt').textContent = ws.generatedAt ? String(ws.generatedAt).slice(0, 16) : '—';
+          document.getElementById('weeklyGeneratedAt').textContent = ws.generatedAt ? String(ws.generatedAt).slice(5, 16) : '—';
           document.getElementById('weeklySummaryText').textContent = ws.summary || '—';
-          const actionBox = document.getElementById('weeklyActionBox');
+          const box = document.getElementById('weeklyActionBox');
           if (ws.action) {
             document.getElementById('weeklyActionText').textContent = ws.action;
-            actionBox.classList.remove('hidden');
+            box.classList.remove('hidden');
           } else {
-            actionBox.classList.add('hidden');
+            box.classList.add('hidden');
           }
-        } else {
-          document.getElementById('weeklyTrendBadge').textContent = '未生成';
-          document.getElementById('weeklyPeriod').textContent = '—';
-          document.getElementById('weeklyGeneratedAt').textContent = '—';
-          document.getElementById('weeklySummaryText').textContent = '日曜21:00の自動実行後に週次サマリが表示されます。';
-          document.getElementById('weeklyActionBox').classList.add('hidden');
         }
-
-        // 6. Tab 3 (M3) ブリーフィング動的生成
-        renderBriefingTab(today, wearableSrc, missing);
       }
 
       function renderProtocolChecklist(dateStr) {
-        const state = loadProtocol(dateStr);
-        const done = state.filter(Boolean).length;
+        const arr = loadProtocol(dateStr);
+        const done = arr.filter(Boolean).length;
         document.getElementById('protocolCount').textContent = `${done} / ${PROTOCOL_ITEMS.length}`;
-
         const listEl = document.getElementById('protocolList');
         listEl.innerHTML = PROTOCOL_ITEMS.map((text, idx) => `
-          <label class="flex items-start gap-2.5 p-2.5 bg-[#0C0E13] border border-[#272D3D] cursor-pointer select-none">
-            <input type="checkbox" data-idx="${idx}" class="sharp-check danger-check mt-0.5" ${state[idx] ? 'checked' : ''} />
-            <span class="text-xs leading-snug ${state[idx] ? 'line-through text-[#8892A6]' : 'text-[#E8ECF4]'}">${text}</span>
+          <label class="flex items-start gap-2.5 p-2 bg-[#0B0E14] border border-[#232B3B] cursor-pointer select-none">
+            <input type="checkbox" data-idx="${idx}" class="sharp-check danger-check mt-0.5" ${arr[idx] ? 'checked' : ''} />
+            <span class="text-xs leading-snug ${arr[idx] ? 'line-through text-[#8B949E]' : 'text-[#E6EDF3]'}">${text}</span>
           </label>
         `).join('');
-
         listEl.querySelectorAll('input[type="checkbox"]').forEach(cb => {
           cb.addEventListener('change', e => {
             const next = loadProtocol(dateStr);
@@ -996,98 +1095,486 @@
         });
       }
 
-      function renderBriefingTab(today, wearable, missing) {
-        const countEl = document.getElementById('m3MissingCount');
-        const listEl = document.getElementById('m3MissingList');
+      // =========================================================================
+      // 6. レンダリング: M2（ニュース）
+      // =========================================================================
+      function getSortedActiveThemes() {
+        const news = (state.payload && state.payload.news) || {};
+        const themes = Array.isArray(news.themes) ? news.themes : [];
+        return [...themes]
+          .filter(t => t.enabled && t.name && t.name.trim() !== '')
+          .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+      }
 
+      function matchNewsDate(itemDate) {
+        const todayStr = (state.payload && state.payload.todayDate) || getTokyoDateStr(0);
+        const yestStr = (state.payload && state.payload.bioDate) || getTokyoDateStr(-1);
+        if (state.newsDateFilter === 'today') return itemDate === todayStr;
+        if (state.newsDateFilter === 'yesterday') return itemDate === yestStr;
+        return true; // week
+      }
+
+      function renderM2() {
+        const news = (state.payload && state.payload.news) || { themes: [], items: [] };
+        const items = Array.isArray(news.items) ? news.items : [];
+        const activeThemes = getSortedActiveThemes();
+        const themeMap = new Map(activeThemes.map((t, idx) => [t.id, { ...t, sortIdx: idx }]));
+
+        // 最終自動収集日時
+        const syncStr = news.lastNewsSync ? String(news.lastNewsSync).slice(5, 16) : '06:30';
+        document.getElementById('newsSyncText').textContent = `自動収集: ${syncStr}`;
+
+        // 選択中テーマが無効化されていれば all に戻す
+        if (state.newsThemeFilter !== 'all' && !themeMap.has(state.newsThemeFilter)) {
+          state.newsThemeFilter = 'all';
+        }
+
+        // 日付 & 有効テーマ & 未読で一次絞り込み
+        const baseFiltered = items.filter(it => {
+          if (!themeMap.has(it.themeId)) return false;
+          if (!matchNewsDate(it.date)) return false;
+          if (state.newsUnreadOnly && state.readIds.has(it.id)) return false;
+          return true;
+        });
+
+        // カテゴリタブ描画（order順）
+        const tabsEl = document.getElementById('newsThemeTabs');
+        const tabHtml = [
+          `<button type="button" data-theme="all" class="news-theme-tab flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold border whitespace-nowrap flex-shrink-0 ${
+            state.newsThemeFilter === 'all'
+              ? 'border-[#5B8DEF] bg-[#19202E] text-[#E6EDF3]'
+              : 'border-[#232B3B] bg-[#121722] text-[#8B949E]'
+          }">
+            <span>すべて</span>
+            <span class="px-1 text-[10px] font-mono-num bg-[#0B0E14] border border-[#232B3B]">${baseFiltered.length}</span>
+          </button>`
+        ];
+
+        activeThemes.forEach(t => {
+          const cnt = baseFiltered.filter(it => it.themeId === t.id).length;
+          const col = (THEME_COLORS[t.color] || THEME_COLORS.slate).hex;
+          const isAct = state.newsThemeFilter === t.id;
+          tabHtml.push(`
+            <button type="button" data-theme="${t.id}" class="news-theme-tab flex items-center gap-1.5 px-2.5 py-1.5 text-xs font-bold border whitespace-nowrap flex-shrink-0" style="border-color:${isAct ? col : '#232B3B'};background:${isAct ? '#19202E' : '#121722'};color:${isAct ? '#E6EDF3' : '#8B949E'};">
+              <span class="w-2 h-2 flex-shrink-0" style="background:${col};"></span>
+              <span>${escapeHtml(t.name)}</span>
+              <span class="px-1 text-[10px] font-mono-num bg-[#0B0E14] border border-[#232B3B]" style="color:${isAct ? col : '#8B949E'};">${cnt}</span>
+            </button>
+          `);
+        });
+        tabsEl.innerHTML = tabHtml.join('');
+        tabsEl.querySelectorAll('.news-theme-tab').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.newsThemeFilter = btn.dataset.theme;
+            renderM2();
+          });
+        });
+
+        // テーマフィルタ適用 ＋ order順ソート
+        const finalItems = baseFiltered
+          .filter(it => state.newsThemeFilter === 'all' || it.themeId === state.newsThemeFilter)
+          .sort((a, b) => {
+            const ta = themeMap.get(a.themeId)?.sortIdx ?? 99;
+            const tb = themeMap.get(b.themeId)?.sortIdx ?? 99;
+            if (ta !== tb) return ta - tb;
+            return String(b.date).localeCompare(String(a.date));
+          });
+
+        document.getElementById('newsCountLabel').textContent = `表示中: ${finalItems.length}件`;
+        document.getElementById('newsOrderCaption').textContent =
+          state.newsThemeFilter === 'all' ? '並び順: テーマ優先順' : '並び順: 新着順';
+
+        const listEl = document.getElementById('newsList');
+        if (finalItems.length === 0) {
+          listEl.innerHTML = `<div class="bg-[#121722] border border-[#232B3B] p-6 text-center text-xs text-[#8B949E]">該当するニュースはありません。</div>`;
+          return;
+        }
+
+        const isCompact = state.newsDensity === 'compact';
+
+        listEl.innerHTML = finalItems.map(it => {
+          const theme = themeMap.get(it.themeId) || { name: 'ニュース', color: 'slate' };
+          const col = (THEME_COLORS[theme.color] || THEME_COLORS.slate).hex;
+          const isRead = state.readIds.has(it.id);
+
+          return `
+            <article class="bg-[#121722] border border-[#232B3B] border-l-4 ${isCompact ? 'p-2.5' : 'p-3.5'} ${isRead ? 'opacity-55' : ''}" style="border-left-color:${col};">
+              <div class="flex items-center justify-between gap-2 mb-1.5 flex-wrap">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="px-1.5 py-0.5 text-[10px] font-bold border bg-[#0B0E14]" style="color:${col};border-color:${col};">${escapeHtml(theme.name)}</span>
+                  <span class="px-1.5 py-0.5 text-[10px] border border-[#232B3B] bg-[#0B0E14] text-[#8B949E]">${escapeHtml(it.source || 'Web')}</span>
+                  ${it.dedupChecked ? `<span class="px-1.5 py-0.5 text-[10px] border border-[#10B981]/50 bg-[#10B981]/10 text-[#10B981]">重複チェック済</span>` : ''}
+                </div>
+                <span class="text-[10px] font-mono-num text-[#8B949E]">${fmtMMDD(it.date)}</span>
+              </div>
+
+              <h3 class="${isCompact ? 'text-[13px]' : 'text-[14px]'} font-bold text-[#E6EDF3] leading-snug mb-2">
+                ${escapeHtml(it.title)}
+              </h3>
+
+              ${!isCompact ? `
+                <p class="text-xs text-[#C9D1D9] leading-relaxed mb-2.5">${escapeHtml(it.summary || '')}</p>
+                ${it.insight ? `
+                  <div class="bg-[#0E121B] border border-[#232B3B] border-l-2 p-2.5 mb-2.5" style="border-left-color:${col};">
+                    <div class="text-[10px] font-bold mb-0.5" style="color:${col};">示唆・転用ヒント</div>
+                    <p class="text-[11.5px] text-[#8B949E] leading-relaxed">${escapeHtml(it.insight)}</p>
+                  </div>
+                ` : ''}
+              ` : ''}
+
+              <div class="pt-2 border-t border-[#232B3B] flex items-center justify-between gap-2 flex-wrap">
+                <div class="flex items-center gap-1.5">
+                  ${it.url ? `<a href="${escapeHtml(it.url)}" target="_blank" rel="noopener noreferrer" class="px-2 py-1 text-[11px] font-medium border border-[#232B3B] bg-[#0B0E14] text-[#8B949E] hover:text-[#E6EDF3]">元ソース ↗</a>` : ''}
+                  <button type="button" data-id="${escapeHtml(it.id)}" class="btn-deep-copy px-2 py-1 text-[11px] font-bold border border-[#5B8DEF]/50 bg-[#0B0E14] text-[#5B8DEF] hover:bg-[#19202E]">
+                    Gemini深掘りコピー
+                  </button>
+                </div>
+                <button type="button" data-id="${escapeHtml(it.id)}" class="btn-toggle-read px-2 py-1 text-[11px] font-bold border ${
+                  isRead
+                    ? 'border-[#10B981]/50 bg-[#10B981]/10 text-[#10B981]'
+                    : 'border-[#232B3B] bg-[#0B0E14] text-[#8B949E] hover:text-[#E6EDF3]'
+                }">
+                  ${isRead ? '未読に戻す' : '既読にする'}
+                </button>
+              </div>
+            </article>
+          `;
+        }).join('');
+
+        // イベント登録
+        listEl.querySelectorAll('.btn-deep-copy').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const it = finalItems.find(x => x.id === btn.dataset.id);
+            if (!it) return;
+            const prompt = [
+              `以下のニュース/事例について、私の実務・生活OSへの具体的な活用方法と注意点を深掘りしてください。`,
+              ``,
+              `【タイトル】${it.title}`,
+              `【ソース】${it.source || ''} (${it.date})`,
+              `【URL】${it.url || 'なし'}`,
+              `【要約】${it.summary || ''}`,
+              `【一次示唆】${it.insight || ''}`,
+              ``,
+              `1. 背景・構造の詳しい解説`,
+              `2. 私の仕事・資産・生活への具体的な影響や取り入れ方`,
+              `3. 次に確認すべき関連トピック`
+            ].join('\n');
+            if (copyToClipboard(prompt)) showToast('Gemini深掘り用プロンプトをコピーしました');
+          });
+        });
+
+        listEl.querySelectorAll('.btn-toggle-read').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const id = btn.dataset.id;
+            if (state.readIds.has(id)) state.readIds.delete(id);
+            else state.readIds.add(id);
+            saveReadIds(state.readIds);
+            renderM2();
+            renderM3();
+          });
+        });
+      }
+
+      // =========================================================================
+      // 7. レンダリング: M3（ブリーフィング）
+      // =========================================================================
+      function renderM3() {
+        const p = state.payload;
+        if (!p) return;
+
+        const todayDate = p.todayDate || getTokyoDateStr(0);
+        const today = p.today || {};
+        const bio = p.bioLatest || {};
+        const eff = p.effectiveStatus || { level: 'LEARNING', reason: '' };
+        const missing = Array.isArray(p.missingItems) ? p.missingItems : [];
+
+        // 未入力リスト
+        const cntEl = document.getElementById('m3MissingCount');
+        const listEl = document.getElementById('m3MissingList');
         if (missing.length === 0) {
-          countEl.textContent = '未入力なし';
-          countEl.style.color = '#22C55E';
-          listEl.innerHTML = `<div class="px-3 py-2 bg-[#0C0E13] border border-[#272D3D] text-[#22C55E]">本日の必須項目はすべて記録済みです。</div>`;
+          cntEl.textContent = '未入力なし';
+          cntEl.style.color = '#10B981';
+          listEl.innerHTML = `<div class="px-2.5 py-2 bg-[#0E121B] border border-[#232B3B] text-[#10B981]">必須項目はすべて記録済みです。</div>`;
         } else {
-          countEl.textContent = `未入力 ${missing.length}件`;
-          countEl.style.color = '#F59E0B';
-          listEl.innerHTML = missing.map(item => `
-            <div class="px-3 py-2 bg-[#0C0E13] border border-[#272D3D] flex items-center justify-between">
-              <span class="text-[#E8ECF4]">${item}</span>
+          cntEl.textContent = `未入力 ${missing.length}件`;
+          cntEl.style.color = '#F59E0B';
+          listEl.innerHTML = missing.map(m => `
+            <div class="px-2.5 py-1.5 bg-[#0E121B] border border-[#232B3B] flex items-center justify-between">
+              <span class="text-[#E6EDF3]">${escapeHtml(m)}</span>
               <span class="text-[10px] font-mono-num font-bold text-[#F59E0B]">未記録</span>
             </div>
           `).join('');
         }
 
-        const level = today.alertLevel || 'LEARNING';
-        const dateStr = today.date || getTokyoDateStr(0);
-        const missingLine = missing.length > 0 ? missing.join('、') : 'なし（全項目記録済み）';
+        // 本日のトップニュース3件（テーマorder順）
+        const activeThemes = getSortedActiveThemes();
+        const orderMap = new Map(activeThemes.map((t, i) => [t.id, i]));
+        const items = (p.news && Array.isArray(p.news.items)) ? p.news.items : [];
+        const top3 = items
+          .filter(it => it.date === todayDate && orderMap.has(it.themeId))
+          .sort((a, b) => (orderMap.get(a.themeId) ?? 99) - (orderMap.get(b.themeId) ?? 99))
+          .slice(0, 3);
+
+        const newsSection = top3.length > 0
+          ? top3.map((n, i) => `  ${i + 1}. ${n.title} (${n.source})`).join('\n')
+          : '  （本日の収集ニュースなし）';
 
         const promptText = [
-          `あなたは私の「2027 AI生活OS」の専属ブリーフィング担当です。`,
-          `これから音声で本日の振り返りを行います。以下のシステム状況を踏まえ、自然な会話で1つずつ確認してください。`,
+          `あなたは私の「2027 AI生活OS」専属ブリーフィング担当です。`,
+          `以下の本日の健康状態とトップニュースを踏まえ、音声で振り返りと1テーマの深掘りを行いましょう。`,
           ``,
-          `【本日の状況 (${dateStr})】`,
-          `- 健康ステータス: ${level}`,
-          `- 判定要因: ${today.alertReason || '特になし'}`,
-          `- 生体指標: 睡眠 ${fmtNum(wearable.sleepHours, 1)}h / 睡眠中心拍乖離 ${fmtSigned(wearable.diffHr, 'bpm')} / ラン ${fmtNum(wearable.runMin, 0, '0')}分`,
-          `- 勤怠・体調: 労働 ${fmtNum(today.workHours, 1)}h / 違和感フラグ ${today.symptomFlag ? 'ON' : 'OFF'}`,
-          `- 本日の未入力項目: ${missingLine}`,
+          `【1. 本日の健康ステータス (${todayDate})】`,
+          `- 判定: ${eff.level} (${eff.reason || '異常なし'})`,
+          `- 前日生体 (${fmtMMDD(bio.date)}): 睡眠 ${fmtNum(bio.sleepHours, 1)}h / 心拍乖離 ${fmtSigned(bio.diffHr, 'bpm')} / 歩数 ${fmtInt(bio.steps)}歩`,
+          `- 当日勤怠・体調: 労働 ${fmtNum(today.workHours, 1)}h / 違和感 ${today.symptomFlag ? 'ON' : 'OFF'}`,
+          `- 未入力項目: ${missing.length > 0 ? missing.join('、') : 'なし'}`,
           ``,
-          `【会話の進め方】`,
-          missing.length > 0
-            ? `1. まず未入力項目（${missingLine}）について、実績や予定を軽く聞き出してください。`
-            : `1. 必須項目は記録済みのため、今日の体調や疲労感の主観を軽く確認してください。`,
-          level === 'DANGER' || level === 'RED_SPO2'
-            ? `2. 警戒ステータス（${level}）が出ているため、今夜の回復行動（睡眠確保・運動休止・局所ケア等）を実行できるか確認してください。`
-            : `2. 今日の業務負荷と回復バランスを踏まえ、今夜から明日にかけての軽い調整ポイントを1つ提案してください。`,
-          `3. 会話が終わったら、後続のテキスト画面でスプレッドシートへ記録しやすいよう、確定した項目を簡潔に要約してください。`
+          `【2. 本日のトップニュース3件】`,
+          newsSection,
+          ``,
+          `【進行ルール】`,
+          `1. まず体調の主観と、未入力項目があれば実績を軽く確認してください。`,
+          `2. 次にトップニュース3件の中から私が気になる1件を聞き、仕事・生活への活かし方を短く深掘りしてください。`
         ].join('\n');
 
         document.getElementById('briefingPromptBox').textContent = promptText;
       }
 
-      // ============================================================
-      // 7. GAS 通信 (GET / POST)
-      // ============================================================
-      function updateDemoBannerUI() {
-        const gasUrl = localStorage.getItem(KEYS.GAS_URL);
-        const banner = document.getElementById('demoBanner');
-        banner.classList.toggle('hidden', Boolean(gasUrl));
+      function renderAll() {
+        renderHeader();
+        renderM1();
+        renderM2();
+        renderM3();
+      }
 
-        document.querySelectorAll('.demo-switch-btn').forEach(btn => {
-          const active = btn.dataset.demo === demoLevel;
-          const col = STATUS_STYLES[btn.dataset.demo].color;
-          btn.style.borderColor = active ? col : '#272D3D';
-          btn.style.color = active ? col : '#8892A6';
+      // =========================================================================
+      // 8. テーマ設定モーダル（5枠・↑↓並び替え・6色カラー）
+      // =========================================================================
+      function openThemeModal() {
+        const currentThemes = (state.payload && state.payload.news && Array.isArray(state.payload.news.themes))
+          ? state.payload.news.themes
+          : createDefaultDemoThemes();
+
+        // 5枠保証＆order順ソート
+        state.draftThemes = [...currentThemes]
+          .map(t => ({ ...t }))
+          .sort((a, b) => (Number(a.order) || 99) - (Number(b.order) || 99));
+        for (let i = state.draftThemes.length; i < 5; i++) {
+          state.draftThemes.push({
+            id: `theme_${i + 1}`, order: i + 1, enabled: false, name: '', color: 'slate',
+            mode: 'WEB_SEARCH', count: 5, sources: '', dedup: true, prompt: ''
+          });
+        }
+        normalizeDraftOrders();
+        showThemeListView();
+        document.getElementById('themeModal').classList.remove('hidden');
+      }
+
+      function normalizeDraftOrders() {
+        state.draftThemes.forEach((t, idx) => { t.order = idx + 1; });
+      }
+
+      function showThemeListView() {
+        state.editingThemeId = null;
+        document.getElementById('themeModalTitle').textContent = 'ニューステーマ設定 (最大5枠)';
+        document.getElementById('themeListView').classList.remove('hidden');
+        document.getElementById('themeListFooter').classList.remove('hidden');
+        document.getElementById('themeEditView').classList.add('hidden');
+        document.getElementById('themeEditFooter').classList.add('hidden');
+
+        const el = document.getElementById('themeListView');
+        el.innerHTML = state.draftThemes.map((t, idx) => {
+          const col = (THEME_COLORS[t.color] || THEME_COLORS.slate).hex;
+          const isEmpty = !t.name || !t.name.trim();
+          return `
+            <div class="bg-[#121722] border ${isEmpty ? 'border-dashed border-[#232B3B]' : 'border-[#232B3B]'} border-l-4 p-3 space-y-2" style="border-left-color:${isEmpty ? '#232B3B' : col};">
+              <div class="flex items-center justify-between gap-2">
+                <div class="min-w-0 flex items-center gap-2">
+                  <span class="px-1.5 py-0.5 text-[10px] font-mono-num font-bold bg-[#0B0E14] border border-[#232B3B] text-[#8B949E]">#${idx + 1}</span>
+                  <div class="min-w-0">
+                    <div class="text-xs sm:text-sm font-bold truncate ${isEmpty ? 'text-[#8B949E]' : 'text-[#E6EDF3]'}">
+                      ${isEmpty ? '空き枠（未設定）' : escapeHtml(t.name)}
+                    </div>
+                  </div>
+                </div>
+                <div class="flex items-center gap-1 flex-shrink-0">
+                  <button type="button" data-idx="${idx}" class="btn-move-up px-2 py-1 text-[11px] font-mono-num border border-[#232B3B] bg-[#0B0E14] text-[#E6EDF3] disabled:opacity-30" ${idx === 0 ? 'disabled' : ''}>↑</button>
+                  <button type="button" data-idx="${idx}" class="btn-move-down px-2 py-1 text-[11px] font-mono-num border border-[#232B3B] bg-[#0B0E14] text-[#E6EDF3] disabled:opacity-30" ${idx === state.draftThemes.length - 1 ? 'disabled' : ''}>↓</button>
+                  <button type="button" data-id="${t.id}" class="btn-edit-theme px-2.5 py-1 text-[11px] font-bold border border-[#5B8DEF] bg-[#0B0E14] text-[#5B8DEF]">
+                    ${isEmpty ? '登録' : '編集'}
+                  </button>
+                </div>
+              </div>
+              ${!isEmpty ? `
+                <div class="flex flex-wrap items-center gap-1.5 text-[10px] font-mono-num text-[#8B949E]">
+                  <span class="px-1.5 py-0.5 border ${t.enabled ? 'border-[#10B981]/50 text-[#10B981]' : 'border-[#232B3B] text-[#8B949E]'} bg-[#0B0E14]">${t.enabled ? 'ON' : 'OFF'}</span>
+                  <span class="px-1.5 py-0.5 border border-[#232B3B] bg-[#0B0E14]">${t.mode}</span>
+                  <span class="px-1.5 py-0.5 border border-[#232B3B] bg-[#0B0E14]">${t.count}件/日</span>
+                  <span class="px-1.5 py-0.5 border border-[#232B3B] bg-[#0B0E14]">重複排除:${t.dedup ? 'ON' : 'OFF'}</span>
+                </div>
+              ` : ''}
+            </div>
+          `;
+        }).join('');
+
+        el.querySelectorAll('.btn-move-up').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.idx);
+            if (i <= 0) return;
+            [state.draftThemes[i - 1], state.draftThemes[i]] = [state.draftThemes[i], state.draftThemes[i - 1]];
+            normalizeDraftOrders();
+            showThemeListView();
+          });
+        });
+
+        el.querySelectorAll('.btn-move-down').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const i = Number(btn.dataset.idx);
+            if (i >= state.draftThemes.length - 1) return;
+            [state.draftThemes[i], state.draftThemes[i + 1]] = [state.draftThemes[i + 1], state.draftThemes[i]];
+            normalizeDraftOrders();
+            showThemeListView();
+          });
+        });
+
+        el.querySelectorAll('.btn-edit-theme').forEach(btn => {
+          btn.addEventListener('click', () => openThemeEditor(btn.dataset.id));
         });
       }
 
-      async function loadDashboard(showFeedback = false) {
-        updateDemoBannerUI();
-        const gasUrl = localStorage.getItem(KEYS.GAS_URL) || '';
-        const token = localStorage.getItem(KEYS.TOKEN) || '';
+      function openThemeEditor(themeId) {
+        const t = state.draftThemes.find(x => x.id === themeId);
+        if (!t) return;
+        state.editingThemeId = themeId;
+        state.editFormColor = t.color || 'amber';
+        state.editFormEnabled = t.name ? Boolean(t.enabled) : true;
+        state.editFormDedup = Boolean(t.dedup);
 
-        if (!gasUrl) {
-          renderAll(buildDemoPayload(demoLevel));
-          if (showFeedback) showToast('デモモードで表示中です（設定からGAS URLを登録できます）');
+        document.getElementById('themeModalTitle').textContent = `テーマ編集 (#${t.order})`;
+        document.getElementById('tfName').value = t.name || '';
+        document.getElementById('tfMode').value = t.mode || 'WEB_SEARCH';
+        document.getElementById('tfCount').value = t.count || 5;
+        document.getElementById('tfSources').value = t.sources || '';
+        document.getElementById('tfPrompt').value = t.prompt || '';
+
+        document.getElementById('tfEnabledBtn').classList.toggle('on', state.editFormEnabled);
+        document.getElementById('tfDedupBtn').classList.toggle('on', state.editFormDedup);
+        renderColorPalette();
+
+        document.getElementById('themeListView').classList.add('hidden');
+        document.getElementById('themeListFooter').classList.add('hidden');
+        document.getElementById('themeEditView').classList.remove('hidden');
+        document.getElementById('themeEditFooter').classList.remove('hidden');
+      }
+
+      function renderColorPalette() {
+        const el = document.getElementById('tfColorPalette');
+        el.innerHTML = Object.entries(THEME_COLORS).map(([key, info]) => {
+          const active = state.editFormColor === key;
+          return `
+            <button type="button" data-color="${key}" class="color-chip py-2 border flex flex-col items-center gap-1 bg-[#121722]" style="border-color:${active ? info.hex : '#232B3B'};">
+              <span class="w-4 h-4" style="background:${info.hex};"></span>
+              <span class="text-[9px] font-mono-num" style="color:${active ? info.hex : '#8B949E'};">${info.label}</span>
+            </button>
+          `;
+        }).join('');
+        el.querySelectorAll('.color-chip').forEach(btn => {
+          btn.addEventListener('click', () => {
+            state.editFormColor = btn.dataset.color;
+            renderColorPalette();
+          });
+        });
+      }
+
+      function applyThemeEditorToDraft() {
+        const t = state.draftThemes.find(x => x.id === state.editingThemeId);
+        if (!t) return;
+        const name = document.getElementById('tfName').value.trim();
+        let count = Number(document.getElementById('tfCount').value) || 5;
+        count = Math.max(3, Math.min(15, count));
+
+        t.name = name;
+        t.enabled = name ? state.editFormEnabled : false;
+        t.color = state.editFormColor;
+        t.mode = document.getElementById('tfMode').value;
+        t.count = count;
+        t.sources = document.getElementById('tfSources').value.trim();
+        t.dedup = state.editFormDedup;
+        t.prompt = document.getElementById('tfPrompt').value.trim();
+
+        showThemeListView();
+      }
+
+      async function saveAllThemesToGas() {
+        normalizeDraftOrders();
+        if (!isLiveMode()) {
+          demoThemesState = JSON.parse(JSON.stringify(state.draftThemes));
+          state.payload.news.themes = JSON.parse(JSON.stringify(state.draftThemes));
+          document.getElementById('themeModal').classList.add('hidden');
+          renderAll();
+          showToast('デモモードでテーマ設定を反映しました');
+          return;
+        }
+
+        const btn = document.getElementById('btnSaveAllThemes');
+        btn.textContent = '保存中...';
+        btn.disabled = true;
+        try {
+          const res = await fetch(localStorage.getItem(STORAGE_KEYS.GAS_URL), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              type: 'saveNewsThemes',
+              token: localStorage.getItem(STORAGE_KEYS.API_TOKEN) || '',
+              themes: state.draftThemes
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          if (json.status !== 'ok') throw new Error(json.message || '保存エラー');
+
+          document.getElementById('themeModal').classList.add('hidden');
+          showToast('テーマ設定を保存しました');
+          await loadDashboard(false);
+        } catch (err) {
+          showToast(`保存エラー: ${err.message}`, true);
+        } finally {
+          btn.textContent = '設定を保存（スプレッドシートへ反映）';
+          btn.disabled = false;
+        }
+      }
+
+      // =========================================================================
+      // 9. GAS 通信 (GET / POST)
+      // =========================================================================
+      async function loadDashboard(showFeedback = false) {
+        if (!isLiveMode()) {
+          state.payload = buildDemoPayload(state.demoLevel);
+          renderAll();
+          if (showFeedback) showToast('デモデータで表示中です');
           return;
         }
 
         const btn = document.getElementById('btnRefresh');
-        btn.textContent = '読込中...';
+        btn.textContent = '...';
         btn.disabled = true;
-
         try {
+          const gasUrl = localStorage.getItem(STORAGE_KEYS.GAS_URL).trim();
+          const token = localStorage.getItem(STORAGE_KEYS.API_TOKEN) || '';
           const sep = gasUrl.includes('?') ? '&' : '?';
-          const url = `${gasUrl}${sep}token=${encodeURIComponent(token)}`;
-          const res = await fetch(url, { method: 'GET' });
+          const res = await fetch(`${gasUrl}${sep}token=${encodeURIComponent(token)}`, { method: 'GET' });
           if (!res.ok) throw new Error(`HTTP ${res.status}`);
           const json = await res.json();
           if (json.status !== 'ok') throw new Error(json.message || 'GAS応答エラー');
 
-          renderAll(json);
+          state.payload = json;
+          renderAll();
           if (showFeedback) showToast('最新データを取得しました');
         } catch (err) {
           showToast(`取得エラー: ${err.message}`, true);
-          if (!currentPayload) {
-            renderAll(buildDemoPayload(demoLevel));
+          if (!state.payload) {
+            state.payload = buildDemoPayload(state.demoLevel);
+            renderAll();
           }
         } finally {
           btn.textContent = '更新';
@@ -1095,42 +1582,64 @@
         }
       }
 
+      async function runNewsNow() {
+        if (!isLiveMode()) {
+          showToast('デモモードのため収集をシミュレートしました');
+          return;
+        }
+        const btn = document.getElementById('btnRunNewsNow');
+        btn.textContent = '収集中...';
+        btn.disabled = true;
+        try {
+          const res = await fetch(localStorage.getItem(STORAGE_KEYS.GAS_URL), {
+            method: 'POST',
+            headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+            body: JSON.stringify({
+              type: 'runNewsNow',
+              token: localStorage.getItem(STORAGE_KEYS.API_TOKEN) || ''
+            })
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const json = await res.json();
+          if (json.status !== 'ok') throw new Error(json.message || '収集エラー');
+          showToast('ニュース収集が完了しました');
+          await loadDashboard(false);
+        } catch (err) {
+          showToast(`収集エラー: ${err.message}`, true);
+        } finally {
+          btn.textContent = '今すぐ収集';
+          btn.disabled = false;
+        }
+      }
+
       async function submitManualCorrection(e) {
         e.preventDefault();
-        const gasUrl = localStorage.getItem(KEYS.GAS_URL) || '';
-        const token = localStorage.getItem(KEYS.TOKEN) || '';
-
-        if (!gasUrl) {
-          showToast('先に「設定」からGAS Web App URLを登録してください', true);
+        if (!isLiveMode()) {
+          document.getElementById('manualModal').classList.add('hidden');
+          showToast('デモモードのため送信をシミュレートしました');
           return;
         }
 
-        const dateVal = document.getElementById('manualDate').value; // YYYY-MM-DD
-        const inTime = document.getElementById('manualClockIn').value; // HH:mm
-        const outTime = document.getElementById('manualClockOut').value; // HH:mm
-        const symptomFlag = document.getElementById('manualSymptomFlag').checked;
-        const symptomMemo = document.getElementById('manualSymptomMemo').value.trim();
-        const sickExclude = document.getElementById('manualSickExclude').checked;
-
+        const dateVal = document.getElementById('manualDate').value;
+        const inTime = document.getElementById('manualClockIn').value;
+        const outTime = document.getElementById('manualClockOut').value;
         const dateSlash = dateVal.replace(/-/g, '/');
         const payload = {
           type: 'manual',
-          token,
+          token: localStorage.getItem(STORAGE_KEYS.API_TOKEN) || '',
           date: dateVal,
-          symptomFlag,
-          symptomMemo,
-          sickExclude
+          symptomFlag: document.getElementById('manualSymptomFlag').checked,
+          symptomMemo: document.getElementById('manualSymptomMemo').value.trim(),
+          sickExclude: document.getElementById('manualSickExclude').checked
         };
         if (inTime) payload.clockIn = `${dateSlash} ${inTime}`;
         if (outTime) payload.clockOut = `${dateSlash} ${outTime}`;
 
-        const submitBtn = document.getElementById('btnSubmitManual');
-        submitBtn.textContent = '送信中...';
-        submitBtn.disabled = true;
-
+        const btn = document.getElementById('btnSubmitManual');
+        btn.textContent = '送信中...';
+        btn.disabled = true;
         try {
-          // GAS CORSプリフライト回避のため text/plain;charset=utf-8 で送信
-          const res = await fetch(gasUrl, {
+          const res = await fetch(localStorage.getItem(STORAGE_KEYS.GAS_URL), {
             method: 'POST',
             headers: { 'Content-Type': 'text/plain;charset=utf-8' },
             body: JSON.stringify(payload)
@@ -1145,122 +1654,153 @@
         } catch (err) {
           showToast(`保存エラー: ${err.message}`, true);
         } finally {
-          submitBtn.textContent = 'スプレッドシートへ保存';
-          submitBtn.disabled = false;
+          btn.textContent = 'スプレッドシートへ保存';
+          btn.disabled = false;
         }
       }
 
-      // ============================================================
-      // 8. モーダル・イベント設定
-      // ============================================================
+      // =========================================================================
+      // 10. イベントバインド
+      // =========================================================================
+      // 下部タブ切替
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.activeTab = btn.dataset.tab;
+          document.querySelectorAll('.tab-panel').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${state.activeTab}`));
+          document.querySelectorAll('.nav-btn').forEach(b => {
+            const act = b.dataset.tab === state.activeTab;
+            b.classList.toggle('bg-[#121722]', act);
+            b.classList.toggle('text-[#E6EDF3]', act);
+            b.classList.toggle('font-bold', act);
+            b.classList.toggle('text-[#8B949E]', !act);
+            b.style.borderTopColor = act ? '#5B8DEF' : 'transparent';
+          });
+          renderHeader();
+          window.scrollTo({ top: 0, behavior: 'instant' });
+        });
+      });
+
+      // デモステータス切替
+      document.querySelectorAll('.demo-switch-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.demoLevel = btn.dataset.demo;
+          state.payload = buildDemoPayload(state.demoLevel);
+          renderAll();
+        });
+      });
+
+      // M2 密度切替
+      document.querySelectorAll('.density-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.newsDensity = btn.dataset.density;
+          document.querySelectorAll('.density-btn').forEach(b => {
+            const act = b.dataset.density === state.newsDensity;
+            b.classList.toggle('bg-[#5B8DEF]', act);
+            b.classList.toggle('text-[#0B0E14]', act);
+            b.classList.toggle('text-[#8B949E]', !act);
+          });
+          renderM2();
+        });
+      });
+
+      // M2 日付フィルタ
+      document.querySelectorAll('.date-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          state.newsDateFilter = btn.dataset.date;
+          document.querySelectorAll('.date-filter-btn').forEach(b => {
+            const act = b.dataset.date === state.newsDateFilter;
+            b.classList.toggle('bg-[#5B8DEF]', act);
+            b.classList.toggle('text-[#0B0E14]', act);
+            b.classList.toggle('font-bold', act);
+            b.classList.toggle('text-[#8B949E]', !act);
+          });
+          renderM2();
+        });
+      });
+
+      document.getElementById('chkUnreadOnly').addEventListener('change', e => {
+        state.newsUnreadOnly = e.target.checked;
+        renderM2();
+      });
+
+      document.getElementById('btnRunNewsNow').addEventListener('click', runNewsNow);
+      document.getElementById('btnRefresh').addEventListener('click', () => loadDashboard(true));
+
+      // 手動補正モーダル
       function openManualModal() {
         document.getElementById('manualDate').value = getTokyoDateStr(0);
         document.getElementById('manualClockIn').value = '';
         document.getElementById('manualClockOut').value = '';
-        const t = currentPayload && currentPayload.today ? currentPayload.today : {};
+        const t = (state.payload && state.payload.today) || {};
         document.getElementById('manualSymptomFlag').checked = Boolean(t.symptomFlag);
         document.getElementById('manualSymptomMemo').value = '';
         document.getElementById('manualSickExclude').checked = Boolean(t.sickExclude);
         document.getElementById('manualModal').classList.remove('hidden');
       }
+      document.getElementById('btnHeaderManual').addEventListener('click', openManualModal);
+      document.getElementById('btnMissingManual').addEventListener('click', openManualModal);
+      document.getElementById('btnCloseManual').addEventListener('click', () => document.getElementById('manualModal').classList.add('hidden'));
+      document.getElementById('manualForm').addEventListener('submit', submitManualCorrection);
 
+      // テーマ設定モーダル
+      document.getElementById('btnHeaderThemes').addEventListener('click', openThemeModal);
+      document.getElementById('btnCloseThemeModal').addEventListener('click', () => document.getElementById('themeModal').classList.add('hidden'));
+      document.getElementById('tfEnabledBtn').addEventListener('click', () => {
+        state.editFormEnabled = !state.editFormEnabled;
+        document.getElementById('tfEnabledBtn').classList.toggle('on', state.editFormEnabled);
+      });
+      document.getElementById('tfDedupBtn').addEventListener('click', () => {
+        state.editFormDedup = !state.editFormDedup;
+        document.getElementById('tfDedupBtn').classList.toggle('on', state.editFormDedup);
+      });
+      document.getElementById('btnCancelThemeEdit').addEventListener('click', showThemeListView);
+      document.getElementById('btnApplyThemeEdit').addEventListener('click', applyThemeEditorToDraft);
+      document.getElementById('btnSaveAllThemes').addEventListener('click', saveAllThemesToGas);
+
+      // 設定モーダル
       function openSettingsModal() {
-        document.getElementById('inputGasUrl').value = localStorage.getItem(KEYS.GAS_URL) || '';
-        document.getElementById('inputApiToken').value = localStorage.getItem(KEYS.TOKEN) || '';
-        document.getElementById('inputMemoUrl').value = localStorage.getItem(KEYS.MEMO_URL) || '';
+        document.getElementById('inputGasUrl').value = localStorage.getItem(STORAGE_KEYS.GAS_URL) || '';
+        document.getElementById('inputApiToken').value = localStorage.getItem(STORAGE_KEYS.API_TOKEN) || '';
         document.getElementById('inputApiToken').type = 'password';
         document.getElementById('btnToggleTokenVis').textContent = '表示';
         document.getElementById('settingsModal').classList.remove('hidden');
       }
-
-      // タブ切替
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          const target = btn.dataset.tab;
-          document.querySelectorAll('.tab-panel').forEach(p => {
-            p.classList.toggle('hidden', p.id !== `tab-${target}`);
-          });
-          document.querySelectorAll('.nav-btn').forEach(b => {
-            const active = b.dataset.tab === target;
-            b.classList.toggle('bg-[#141720]', active);
-            b.classList.toggle('text-[#E8ECF4]', active);
-            b.classList.toggle('text-[#8892A6]', !active);
-            b.style.borderTopColor = active ? '#5B8DEF' : 'transparent';
-          });
-          window.scrollTo({ top: 0, behavior: 'instant' });
-        });
-      });
-
-      // デモ切替ボタン
-      document.querySelectorAll('.demo-switch-btn').forEach(btn => {
-        btn.addEventListener('click', () => {
-          demoLevel = btn.dataset.demo;
-          updateDemoBannerUI();
-          renderAll(buildDemoPayload(demoLevel));
-        });
-      });
-
-      // ヘッダー・モーダル操作
-      document.getElementById('btnRefresh').addEventListener('click', () => loadDashboard(true));
-      document.getElementById('btnOpenManual').addEventListener('click', openManualModal);
-      document.getElementById('btnMissingManual').addEventListener('click', openManualModal);
-      document.getElementById('btnCloseManual').addEventListener('click', () => {
-        document.getElementById('manualModal').classList.add('hidden');
-      });
-      document.getElementById('manualForm').addEventListener('submit', submitManualCorrection);
-
       document.getElementById('btnOpenSettings').addEventListener('click', openSettingsModal);
-      document.getElementById('btnDemoOpenSettings').addEventListener('click', openSettingsModal);
-      document.getElementById('btnCloseSettings').addEventListener('click', () => {
-        document.getElementById('settingsModal').classList.add('hidden');
-      });
-
+      document.getElementById('btnDemoSettings').addEventListener('click', openSettingsModal);
+      document.getElementById('btnCloseSettings').addEventListener('click', () => document.getElementById('settingsModal').classList.add('hidden'));
       document.getElementById('btnToggleTokenVis').addEventListener('click', () => {
-        const input = document.getElementById('inputApiToken');
-        const isPw = input.type === 'password';
-        input.type = isPw ? 'text' : 'password';
+        const inp = document.getElementById('inputApiToken');
+        const isPw = inp.type === 'password';
+        inp.type = isPw ? 'text' : 'password';
         document.getElementById('btnToggleTokenVis').textContent = isPw ? '隠す' : '表示';
       });
-
       document.getElementById('btnSaveSettings').addEventListener('click', () => {
-        localStorage.setItem(KEYS.GAS_URL, document.getElementById('inputGasUrl').value.trim());
-        localStorage.setItem(KEYS.TOKEN, document.getElementById('inputApiToken').value.trim());
-        localStorage.setItem(KEYS.MEMO_URL, document.getElementById('inputMemoUrl').value.trim());
+        localStorage.setItem(STORAGE_KEYS.GAS_URL, document.getElementById('inputGasUrl').value.trim());
+        localStorage.setItem(STORAGE_KEYS.API_TOKEN, document.getElementById('inputApiToken').value.trim());
         document.getElementById('settingsModal').classList.add('hidden');
-        showToast('設定を保存しました');
+        showToast('接続設定を保存しました');
         loadDashboard(true);
       });
-
       document.getElementById('btnClearSettings').addEventListener('click', () => {
-        localStorage.removeItem(KEYS.GAS_URL);
-        localStorage.removeItem(KEYS.TOKEN);
-        localStorage.removeItem(KEYS.MEMO_URL);
+        localStorage.removeItem(STORAGE_KEYS.GAS_URL);
+        localStorage.removeItem(STORAGE_KEYS.API_TOKEN);
         document.getElementById('settingsModal').classList.add('hidden');
-        currentPayload = null;
-        showToast('設定をクリアしました（デモモードへ切替）');
+        state.payload = null;
+        showToast('設定をクリアしました（デモモード）');
         loadDashboard(false);
       });
 
-      document.getElementById('btnExternalMemo').addEventListener('click', () => {
-        const url = localStorage.getItem(KEYS.MEMO_URL);
-        if (url) window.open(url, '_blank', 'noopener,noreferrer');
-      });
-
+      // M3コピー
       document.getElementById('btnCopyBriefing').addEventListener('click', () => {
-        const text = document.getElementById('briefingPromptBox').textContent;
-        if (copyToClipboard(text)) {
-          showToast('ブリーフィング用プロンプトをコピーしました');
-        } else {
-          showToast('コピーに失敗しました', true);
+        if (copyToClipboard(document.getElementById('briefingPromptBox').textContent)) {
+          showToast('ブリーフィング・プロンプトをコピーしました');
         }
       });
 
       // モーダル背景クリックで閉じる
-      ['manualModal', 'settingsModal'].forEach(id => {
+      ['manualModal', 'themeModal', 'settingsModal'].forEach(id => {
         const el = document.getElementById(id);
-        el.addEventListener('click', e => {
-          if (e.target === el) el.classList.add('hidden');
-        });
+        el.addEventListener('click', e => { if (e.target === el) el.classList.add('hidden'); });
       });
 
       // 初期化
